@@ -1,0 +1,11 @@
+run 1: before 419.25 ms   after 7.79 ms
+run 2: before 403.31 ms   after 9.13 ms
+run 3: before 418.20 ms   after 9.37 ms
+run 4: before 406.13 ms   after 9.55 ms
+run 5: before 414.83 ms   after 8.40 ms
+
+20 queries, 5 alternating runs per side (fresh process each run)
+before  20 queries: median 414.83 ms, range 403.31–419.25 ms | first search in a fresh process: median 42.21 ms | module load: median 81.30 ms
+after   20 queries: median 9.13 ms, range 7.79–9.55 ms | first search in a fresh process: median 212.24 ms | module load: median 88.43 ms
+speed-up (median before / median after): 45.5x
+results identical on all 20 queries

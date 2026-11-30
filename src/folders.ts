@@ -19,3 +19,9 @@ export function folderLabel(id: FolderId): string {
   }
   return found.label
 }
+
+export const FOLDER_ORDER: FolderId[] = ['inbox', 'drafts', 'sent']
+
+export function sortFolders(folders: Folder[]): Folder[] {
+  return [...folders].sort((a, b) => FOLDER_ORDER.indexOf(a.id) - FOLDER_ORDER.indexOf(b.id))
+}

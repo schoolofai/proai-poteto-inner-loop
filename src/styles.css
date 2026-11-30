@@ -127,6 +127,7 @@ body { margin: 0; }
   content: "";
   position: absolute;
   inset: -12px -12px -12px -160px;
+  pointer-events: none;
 }
 
 .sync-indicator.is-online {

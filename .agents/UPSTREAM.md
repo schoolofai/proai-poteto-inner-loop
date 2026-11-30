@@ -25,6 +25,7 @@ Whole official skill folders:
 - `poteto-mode`, `poteto-help`, `setup-pstack`
 - `correct` (Part 2)
 - `no-comments` (Part 3), plus the two skills it calls: `why` and `architect`
+- `statechart` (Part 6), including its `scripts/` and test corpus. The first run installs TLC and Java with mise.
 - every official `principle-*` skill, because `poteto-mode` tells the agent to read each principle leaf it applies
 
 And one subagent:

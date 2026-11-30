@@ -1,37 +1,43 @@
 # Upstream pin for the vendored pstack skills
 
-The skill folders in `.agents/skills/` are an **unmodified copy** of selected
-skills from official pstack. They were not rewritten for Codex. No
-`agents/openai.yaml` files were added.
+The skill folders in `.agents/skills/` and the subagent file in
+`.cursor/agents/comment-sicko.md` are an **unmodified copy** of selected files
+from official pstack.
 
 | Field | Value |
 | --- | --- |
 | Source | https://github.com/cursor/plugins/tree/main/pstack |
-| Licence | MIT, Copyright 2026 Lauren Tan (see `.agents/LICENSE`) |
-| Version | 0.15.43 (`pstack/plugin.json`) |
-| Snapshot commit | `e1cc03121a0e71129a4fb730d7c5528a0a3e43c8` |
-| Version bump commit | `2f87c854fe3e2fcda44ca86b46ede35aad3c46b7` (`feat(pstack): shorter skill texts, worker.md, and Opus-first routing capped at xhigh`, #1249) |
+| Licence | MIT, Copyright 2026 Lauren Tan (see `.agents/LICENSE`, also copied to `.cursor/agents/LICENSE`) |
+| Version | **0.15.48** (`pstack/plugin.json`), from Part 3 on |
+| Snapshot commit | `ca782ed8b3c2c521cead8e1720d55c3a5dbf2347` |
+| Version bump commit | `9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc` (`feat(pstack): have /reframe list the problems a vague description could be`, #1326) |
 
-The snapshot commit is a later merge on the same repository (`Merge pull request #1258 from cursor/add-redo-plugin`). The pstack tree is unchanged between the 0.15.43 version bump and that snapshot.
+Parts 1 and 2 used pstack 0.15.43 (snapshot `e1cc03121a0e71129a4fb730d7c5528a0a3e43c8`).
+Their tags (`step-1-*`, `step-2-*`) still contain that copy. Between 0.15.43 and
+0.15.48 only `poteto-mode`, `poteto-help` and `setup-pstack` changed among the
+vendored skills; `no-comments`, `correct` and every `principle-*` skill are
+byte-identical.
 
 ## What was copied
 
-Whole official skill folders, including playbooks and other files that ship inside them:
+Whole official skill folders:
 
-- `poteto-mode`
-- `poteto-help`
-- `setup-pstack` (official Cursor / Claude Code setup; not required to start Codex in this repo)
-- `no-comments` (used in the Part 1 experiment prompt)
-- `correct` (used in the Part 2 experiment)
+- `poteto-mode`, `poteto-help`, `setup-pstack`
+- `correct` (Part 2)
+- `no-comments` (Part 3), plus the two skills it calls: `why` and `architect`
 - every official `principle-*` skill, because `poteto-mode` tells the agent to read each principle leaf it applies
 
-This is not the full pstack plugin. Skills such as `arena`, `swarm`, and `interrogate` are not vendored here.
+And one subagent:
 
-## Codex note
+- `.cursor/agents/comment-sicko.md` (from `pstack/agents/comment-sicko.md`). `/no-comments`
+  spawns it by name (`subagent_type: "comment-sicko"`). Cursor reads project
+  subagents from `.cursor/agents/` and project skills from `.agents/skills/`.
 
-Official pstack documents Cursor and Claude Code only. There is no official
-documentation for running these skills in OpenAI's Codex CLI. The copy in
-`.agents/skills/` is how this repo makes `codex` pick them up at the repo
-root (Codex scans `.agents/skills`). Invocation is `$poteto-mode` or the
-`/skills` picker. See the README for the start-from-scratch steps we tested
-on Codex CLI 0.160.1.
+This is not the full pstack plugin. If you install pstack with `/add-plugin pstack`
+instead, you get the same skills and subagent at whatever version is current.
+
+## Codex note (Parts 1 and 2)
+
+Official pstack documents Cursor and Claude Code only. Parts 1 and 2 ran in
+OpenAI's Codex CLI, which scans `.agents/skills` at the repo root
+(invocation `$poteto-mode`, `$correct`). From Part 3 on, the demos run in Cursor.

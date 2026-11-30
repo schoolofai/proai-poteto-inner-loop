@@ -4,6 +4,7 @@ Starter repo for **Apply Viral Poteto AIE Talk Patterns One Skill at a Time** (P
 
 - **Part 1: Harden the Inner Loop First.** Watch the video: [Part 1 on YouTube](https://youtu.be/voDkLapQyxE).
 - **Part 2: Every Correction Becomes a Check.** Watch the video: [Part 2 on YouTube](https://youtu.be/C7jhDEtBQIE).
+- **Part 3: Stop Your AI Agent Hiding Excuses in Code Comments** (`/no-comments`, in Cursor). Video link coming soon. Notes: [docs/part-3-no-comments.md](docs/part-3-no-comments.md).
 
 Harbor Desk is a small React + TypeScript mail app with a messy house style planted on purpose: a shared helper that waits 40 ms and then toggles a visual class, a contributing note that tells you to keep using it, and a List / Preview toggle whose highlight does not stay. The video asks a coding agent for a "quick fix" with and without Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack) skills installed, shows that a messy repo can beat even the skill, then locks the lesson into the repo with a check.
 
@@ -47,8 +48,13 @@ On `step-1-inner-loop-v2`, visual classes come from props and the whole `npm run
 | `step-2-start` | Part 2 starting point: `step-0-slop-v2` plus `.agents/skills` (pstack 0.15.43, including `correct`). |
 | `step-2-chat-fix` | The Compact button after one correction in chat. Five components still use the 40 ms helper. |
 | `step-2-correct` | The `$correct` result shown in the Part 2 video: helper removed, lint rule, behaviour tests, rule table and CI. |
+| `step-3-start` | Part 3 starting point: `step-2-correct` + pstack 0.15.48 skills and the Comment Sicko subagent + an unread-badge pulse that pokes `classList` behind two lint-disable comments. |
+| `step-3-plain-cleanup` | Part 3 run 1: "Clean up the comments in the last commit." Suppressions and `classList` kept. |
+| `step-3-no-comments` | Part 3 run 2: the `/no-comments` result shown in the video. Suppressions gone, pulse driven from React state. |
 
 For Part 2, start from `step-2-start`, add a Compact button, correct it if it copies `deferVisualClass`, then type `$correct` in the same chat. Compare with `step-2-correct`. Full notes: [docs/part-2-correct.md](docs/part-2-correct.md).
+
+For Part 3, check out `step-3-start`, open it in Cursor and type `/no-comments the last commit (HEAD~1..HEAD)`. Compare with `step-3-no-comments`. Full notes: [docs/part-3-no-comments.md](docs/part-3-no-comments.md).
 
 ```bash
 git checkout step-2-start

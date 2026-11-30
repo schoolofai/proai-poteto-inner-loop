@@ -4,6 +4,7 @@ import { SearchField } from './SearchField'
 import { PriorityFilter } from './PriorityFilter'
 import { SyncIndicator } from './SyncIndicator'
 import { ViewToggle, type ViewMode } from './ViewToggle'
+import { DensitySwitch, type Density } from './DensitySwitch'
 import { FOLDERS, folderLabel, type FolderId } from './folders'
 
 export function App() {
@@ -11,10 +12,11 @@ export function App() {
   const [query, setQuery] = useState('')
   const [priorityOnly, setPriorityOnly] = useState(false)
   const [view, setView] = useState<ViewMode>('list')
+  const [density, setDensity] = useState<Density>('comfortable')
   const current = FOLDERS.find((folder) => folder.id === selected)!
 
   return (
-    <div className="app">
+    <div className={density === 'compact' ? 'app is-compact' : 'app'}>
       <Sidebar selected={selected} onSelect={setSelected} />
       <main className="panel">
         <header className="toolbar">
@@ -24,6 +26,7 @@ export function App() {
             onToggle={() => setPriorityOnly((value) => !value)}
           />
           <ViewToggle view={view} onChange={setView} />
+          <DensitySwitch density={density} onChange={setDensity} />
           <SyncIndicator online />
         </header>
         <h1>{folderLabel(selected)}</h1>

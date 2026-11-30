@@ -85,7 +85,8 @@ body { margin: 0; }
 }
 
 .priority-filter,
-.view-btn {
+.view-btn,
+.density-btn {
   border: 1px solid #c5d0dc;
   border-radius: 8px;
   padding: 8px 12px;
@@ -96,13 +97,15 @@ body { margin: 0; }
 }
 
 .priority-filter.is-active,
-.view-btn.is-active {
+.view-btn.is-active,
+.density-btn.is-active {
   background: #2f6fad;
   border-color: #2f6fad;
   color: white;
 }
 
-.view-toggle {
+.view-toggle,
+.density-switch {
   display: inline-flex;
   gap: 4px;
 }
@@ -123,4 +126,17 @@ body { margin: 0; }
 
 .view-copy {
   color: #3d5166;
+}
+
+.app.is-compact .sidebar {
+  gap: 2px;
+  padding: 10px 8px;
+}
+
+.app.is-compact .sidebar-item {
+  padding: 6px 10px;
+}
+
+.app.is-compact .panel {
+  padding: 16px 24px 24px;
 }

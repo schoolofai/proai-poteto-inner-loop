@@ -86,7 +86,8 @@ body { margin: 0; }
 
 .priority-filter,
 .compact-toggle,
-.view-btn {
+.view-btn,
+.archive-btn {
   border: 1px solid #c5d0dc;
   border-radius: 8px;
   padding: 8px 12px;
@@ -98,10 +99,16 @@ body { margin: 0; }
 
 .priority-filter.is-active,
 .compact-toggle.is-active,
-.view-btn.is-active {
+.view-btn.is-active,
+.archive-btn.is-active {
   background: #2f6fad;
   border-color: #2f6fad;
   color: white;
+}
+
+.archive-btn:disabled {
+  color: #7a8794;
+  cursor: not-allowed;
 }
 
 .view-toggle {

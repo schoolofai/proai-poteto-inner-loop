@@ -4,7 +4,8 @@ import { SearchField } from './SearchField'
 import { PriorityFilter } from './PriorityFilter'
 import { SyncIndicator } from './SyncIndicator'
 import { ViewToggle, type ViewMode } from './ViewToggle'
-import { FOLDERS, folderLabel, type FolderId } from './folders'
+import { ArchiveButton } from './ArchiveButton'
+import { FOLDERS, folderLabel, moveToArchive, type FolderId } from './folders'
 
 const INITIAL_UNREAD = Object.fromEntries(
   FOLDERS.map((folder) => [folder.id, folder.unread]),
@@ -38,6 +39,10 @@ export function App() {
             Compact
           </button>
           <ViewToggle view={view} onChange={setView} />
+          <ArchiveButton
+            disabled={selected === 'archive'}
+            onArchive={() => setUnread((counts) => moveToArchive(counts, selected))}
+          />
           <SyncIndicator online />
         </header>
         {import.meta.env.DEV && (

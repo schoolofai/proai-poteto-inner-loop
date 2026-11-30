@@ -1,10 +1,14 @@
 import '@testing-library/jest-dom/vitest'
-import { afterEach, expect, test } from 'vitest'
-import { cleanup, fireEvent, render } from '@testing-library/react'
+import { afterEach, expect, test, vi } from 'vitest'
+import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { App } from './App'
 import { SyncIndicator } from './SyncIndicator'
+import { MARK_ALL_READ_ACTIVE_MS } from './MarkAllRead'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+})
 
 function hasClass(element: Element, name: string, expected = true) {
   if (expected) expect(element).toHaveClass(name)
@@ -70,6 +74,34 @@ test('unread badge pulses on a fresh element each time the count rises', () => {
     expect(badge()).not.toBe(previous)
     previous = badge()
   }
+})
+
+test('mark all read clears every badge and stays selected only for its window', () => {
+  vi.useFakeTimers()
+  const { getByRole, getAllByTestId, getByText } = render(<App />)
+  const button = getByRole('button', { name: 'Mark all read' })
+  hasClass(button, 'is-active', false)
+  expect(getAllByTestId('unread-badge').map((badge) => badge.textContent)).toEqual(['3', '', '1'])
+  fireEvent.click(button)
+  hasClass(button, 'is-active')
+  for (const badge of getAllByTestId('unread-badge')) {
+    expect(badge.textContent).toBe('')
+    hasClass(badge, 'has-unread', false)
+  }
+  getByText('No unread messages.')
+  act(() => vi.advanceTimersByTime(MARK_ALL_READ_ACTIVE_MS - 1))
+  hasClass(button, 'is-active')
+  act(() => vi.advanceTimersByTime(1))
+  hasClass(button, 'is-active', false)
+})
+
+test('mark all read clears its pending timer on unmount', () => {
+  vi.useFakeTimers()
+  const { getByRole, unmount } = render(<App />)
+  fireEvent.click(getByRole('button', { name: 'Mark all read' }))
+  expect(vi.getTimerCount()).toBe(1)
+  unmount()
+  expect(vi.getTimerCount()).toBe(0)
 })
 
 test('sync styling follows online prop changes immediately', () => {

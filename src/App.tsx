@@ -3,6 +3,7 @@ import { Sidebar } from './Sidebar'
 import { SearchField } from './SearchField'
 import { PriorityFilter } from './PriorityFilter'
 import { SyncIndicator } from './SyncIndicator'
+import { MarkAllRead } from './MarkAllRead'
 import { ViewToggle, type ViewMode } from './ViewToggle'
 import { FOLDERS, folderLabel, type FolderId } from './folders'
 
@@ -38,6 +39,15 @@ export function App() {
             Compact
           </button>
           <ViewToggle view={view} onChange={setView} />
+          <MarkAllRead
+            onMarkAllRead={() =>
+              setUnread((counts) =>
+                Object.fromEntries(
+                  Object.keys(counts).map((id) => [id, 0]),
+                ) as Record<FolderId, number>,
+              )
+            }
+          />
           <SyncIndicator online />
         </header>
         {import.meta.env.DEV && (

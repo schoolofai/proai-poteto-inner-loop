@@ -1,0 +1,12 @@
+diff --git a/src/styles.css b/src/styles.css
+index cefc574..ce14cc2 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -127,6 +127,7 @@ body { margin: 0; }
+   content: "";
+   position: absolute;
+   inset: -12px -12px -12px -160px;
++  pointer-events: none;
+ }
+ 
+ .sync-indicator.is-online {

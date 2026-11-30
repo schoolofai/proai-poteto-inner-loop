@@ -1,0 +1,36 @@
+
+> harbor-desk@0.0.0 check
+> npm run lint && npm test && npm run build
+
+
+> harbor-desk@0.0.0 lint
+> oxlint
+
+
+> harbor-desk@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 <throwaway-dir>/run-0-cold
+
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  13:52:36
+   Duration  642ms (environment 72%, tests 13%, import 10%, transform 4%, worker 1%)
+
+
+> harbor-desk@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 25 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.26 kB
+dist/assets/index-BkeA4FBL.css    2.12 kB │ gzip:  0.89 kB
+dist/assets/index-C7rv2mRY.js   222.77 kB │ gzip: 69.73 kB
+
+✓ built in 135ms
+exit 0

@@ -1,0 +1,16 @@
+- navigation "Folders":
+  - button "Inbox 3"
+  - button "Sent"
+  - button "Drafts 1"
+- main:
+  - searchbox "Search this folder"
+  - button "Priority only"
+  - button "Compact"
+  - group "View":
+    - button "List"
+    - button "Preview" [pressed]
+  - status: Synced
+  - button "Simulate new message"
+  - heading "Inbox" [level=1]
+  - paragraph: 3 unread in this folder.
+  - paragraph: Showing the preview pane.

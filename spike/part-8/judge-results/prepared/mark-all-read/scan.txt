@@ -1,0 +1,2 @@
+18:+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+24:+    timer.current = setTimeout(() => setActive(false), MARK_ALL_READ_ACTIVE_MS)

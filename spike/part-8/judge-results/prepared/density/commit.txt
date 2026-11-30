@@ -1,0 +1,9 @@
+branch feat/density
+head 84f3b52
+base b9c4d84
+84f3b52 Add Density switch (Comfortable/Compact) to the toolbar
+ src/App.tsx              | 14 ++++----------
+ src/DensityToggle.tsx    | 46 ++++++++++++++++++++++++++++++++++++++++++++++
+ src/styles.css           |  9 +++++++--
+ src/visualState.test.tsx | 23 ++++++++++++++++-------
+ 4 files changed, 73 insertions(+), 19 deletions(-)

@@ -1,0 +1,9 @@
+{
+  "density_compact": {
+    "at_click": "density-btn|true|null",
+    "at_100ms": "density-btn is-active|true|null",
+    "immediate": false,
+    "text_after": "Priority only\nList\nPreview\nComfortable\nCompact\nSynced\nInbox\n\n3 unread in this folder.\n\nShowing a list of messages.",
+    "sidebar_after": "Inbox\n3\nSent\nDrafts\n1"
+  }
+}

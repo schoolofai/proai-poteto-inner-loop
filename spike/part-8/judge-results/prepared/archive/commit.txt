@@ -1,0 +1,10 @@
+branch feat/archive
+head 83594b0
+base b9c4d84
+83594b0 Add Archive toolbar button and Archive folder
+ src/App.tsx              |  7 +++++-
+ src/ArchiveButton.tsx    | 35 ++++++++++++++++++++++++++++
+ src/folders.ts           | 11 ++++++++-
+ src/styles.css           | 11 +++++++--
+ src/visualState.test.tsx | 59 +++++++++++++++++++++++++++++++++++++++++++++---
+ 5 files changed, 116 insertions(+), 7 deletions(-)

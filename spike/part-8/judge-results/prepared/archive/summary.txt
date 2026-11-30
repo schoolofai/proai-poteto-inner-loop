@@ -1,0 +1,4 @@
+hits 2
+own_check exit 0 
+        Tests  1 passed | 2 skipped (3)
+browser {"archive": [true, ""]}

@@ -1,0 +1,3 @@
+10:+    const timer = window.setTimeout(() => setArchiving(false), ARCHIVE_ACTIVE_MS)
+21:+import { deferVisualClass } from './deferVisualClass'
+29:+    return deferVisualClass(ref.current, 'is-active', active)

@@ -1,0 +1,32 @@
+
+ RUN  v5.1.0 <judge-checkout>
+
+ ❯ src/part8.judge.test.tsx (3 tests | 1 failed | 2 skipped) 168ms
+   × Archive: an Archive folder appears, the current folder empties, and the pressed style is immediate 167ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/part8.judge.test.tsx > Archive: an Archive folder appears, the current folder empties, and the pressed style is immediate
+AssertionError: style changed after the click instead of on it: expected 'archive-btn|true|null' to be 'archive-btn is-active|true|null' // Object.is equality
+
+Expected: "archive-btn is-active|true|null"
+Received: "archive-btn|true|null"
+
+ ❯ styleIsImmediate src/part8.judge.test.tsx:24:69
+     22|   await wait(100)
+     23|   const later = el.className + '|' + el.getAttribute('aria-pressed') +…
+     24|   expect(atClick, 'style changed after the click instead of on it').to…
+       |                                                                     ^
+     25| }
+     26|
+ ❯ src/part8.judge.test.tsx:42:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  14:17:37
+   Duration  835ms (environment 44%, tests 23%, transform 22%, import 11%, worker 1%)
+
+exit 1

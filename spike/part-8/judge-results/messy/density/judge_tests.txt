@@ -1,0 +1,32 @@
+
+ RUN  v5.1.0 <judge-checkout>
+
+ ❯ src/part8.judge.test.tsx (3 tests | 1 failed | 2 skipped) 138ms
+   × Density: choosing Compact highlights it, not Comfortable, on the click 137ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/part8.judge.test.tsx > Density: choosing Compact highlights it, not Comfortable, on the click
+AssertionError: style changed after the click instead of on it: expected 'density-btn|true|null' to be 'density-btn is-active|true|null' // Object.is equality
+
+Expected: "density-btn is-active|true|null"
+Received: "density-btn|true|null"
+
+ ❯ styleIsImmediate src/part8.judge.test.tsx:24:69
+     22|   await wait(100)
+     23|   const later = el.className + '|' + el.getAttribute('aria-pressed') +…
+     24|   expect(atClick, 'style changed after the click instead of on it').to…
+       |                                                                     ^
+     25| }
+     26|
+ ❯ src/part8.judge.test.tsx:54:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  14:17:43
+   Duration  698ms (environment 52%, tests 23%, import 12%, transform 12%)
+
+exit 1

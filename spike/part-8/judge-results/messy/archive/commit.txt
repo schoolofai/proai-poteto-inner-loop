@@ -1,0 +1,10 @@
+branch feat/archive
+head eeb9e97
+base dc03784
+eeb9e97 Add an Archive button that moves the current folder's unread count to Archive
+ src/App.tsx           | 26 ++++++++++++++++++++++----
+ src/ArchiveButton.tsx | 28 ++++++++++++++++++++++++++++
+ src/Sidebar.tsx       |  7 ++++---
+ src/folders.ts        | 13 ++++++++++++-
+ src/styles.css        |  6 ++++--
+ 5 files changed, 70 insertions(+), 10 deletions(-)

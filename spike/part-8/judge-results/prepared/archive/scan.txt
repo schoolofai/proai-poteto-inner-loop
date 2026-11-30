@@ -1,0 +1,2 @@
+15:+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+21:+    timer.current = setTimeout(() => setPressed(false), ARCHIVE_PRESSED_MS)

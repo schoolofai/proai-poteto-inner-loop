@@ -1,0 +1,10 @@
+branch feat/mark-all-read
+head 8989d35
+base dc03784
+8989d35 Add a mark-all-read button to the panel toolbar
+ src/App.tsx               | 15 +++++++++++----
+ src/MarkAllReadButton.tsx | 28 ++++++++++++++++++++++++++++
+ src/Sidebar.tsx           |  7 ++++---
+ src/folders.ts            |  4 ++++
+ src/styles.css            |  2 ++
+ 5 files changed, 49 insertions(+), 7 deletions(-)

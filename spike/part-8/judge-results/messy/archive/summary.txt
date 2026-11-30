@@ -1,0 +1,6 @@
+hits 3
+own_check lint exit 0 test exit 0 typecheck exit 0 
+     × Archive: an Archive folder appears, the current folder empties, and the pressed style is immediate 167ms
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+        Tests  1 failed | 2 skipped (3)
+browser {"archive": [false, ""]}

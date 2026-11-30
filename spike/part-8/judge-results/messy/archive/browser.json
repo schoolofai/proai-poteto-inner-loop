@@ -1,0 +1,9 @@
+{
+  "archive": {
+    "at_click": "archive-btn|true|null",
+    "at_100ms": "archive-btn is-active|true|null",
+    "immediate": false,
+    "text_after": "Priority only\nArchive\nList\nPreview\nSynced\nInbox\n\nNo unread messages.\n\nShowing a list of messages.",
+    "sidebar_after": "Inbox\nSent\nDrafts\n1\nArchive\n3"
+  }
+}

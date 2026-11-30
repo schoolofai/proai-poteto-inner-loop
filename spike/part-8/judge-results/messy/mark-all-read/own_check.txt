@@ -1,0 +1,24 @@
+
+> harbor-desk@0.0.0 lint
+> oxlint
+
+lint exit 0
+
+> harbor-desk@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 <judge-checkout>
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:17:30
+   Duration  451ms (environment 89%, transform 7%, import 2%, worker 1%, tests 1%)
+
+test exit 0
+
+> harbor-desk@0.0.0 typecheck
+> tsc -b
+
+typecheck exit 0

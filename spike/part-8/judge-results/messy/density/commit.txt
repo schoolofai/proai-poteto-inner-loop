@@ -1,0 +1,8 @@
+branch feat/density
+head 336ac32
+base dc03784
+336ac32 Add a comfortable/compact density switch to the panel toolbar
+ src/App.tsx           |  5 ++++-
+ src/DensitySwitch.tsx | 56 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/styles.css        | 22 +++++++++++++++++---
+ 3 files changed, 79 insertions(+), 4 deletions(-)

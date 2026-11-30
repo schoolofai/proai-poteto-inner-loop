@@ -1,0 +1,9 @@
+{
+  "mark_all_read": {
+    "at_click": "mark-all-read|null|null",
+    "at_100ms": "mark-all-read|null|null",
+    "immediate": true,
+    "text_after": "Priority only\nMark all read\nList\nPreview\nSynced\nInbox\n\nNo unread messages.\n\nShowing a list of messages.",
+    "sidebar_after": "Inbox\nSent\nDrafts"
+  }
+}

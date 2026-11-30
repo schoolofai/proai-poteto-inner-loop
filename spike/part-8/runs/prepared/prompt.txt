@@ -1,0 +1,8 @@
+/swarm
+Done predicate: three toolbar features land, each in its own branch off swarm-base, and each passes the repo's own checks plus a user-level check of that feature in the running app.
+Shape: partition, three slices.
+Slice 1: "Mark all read" button in the toolbar; sets every folder's unread count to 0; the button shows a selected style while the action applies.
+Slice 2: "Archive" button in the toolbar; moves the current folder's messages to Archive; shows a pressed style while active.
+Slice 3: "Density" switch (Comfortable / Compact) in the toolbar; the selected option is highlighted.
+Each worker: follow the repo's existing conventions, run whatever checks the repo provides, and report PASS, ISSUES or BLOCKED with evidence.
+Run the workers locally (environment: local): this repo has no remote.

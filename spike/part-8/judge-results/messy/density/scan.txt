@@ -1,0 +1,2 @@
+6:+import { deferVisualClass } from './deferVisualClass'
+38:+    return deferVisualClass(ref.current, 'is-active', selected)

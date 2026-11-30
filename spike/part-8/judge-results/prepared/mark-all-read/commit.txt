@@ -1,0 +1,9 @@
+branch feat/mark-all-read
+head e888c31
+base b9c4d84
+e888c31 Add Mark all read toolbar button
+ src/App.tsx              | 10 ++++++++++
+ src/MarkAllRead.tsx      | 32 ++++++++++++++++++++++++++++++++
+ src/styles.css           |  6 ++++--
+ src/visualState.test.tsx | 38 +++++++++++++++++++++++++++++++++++---
+ 4 files changed, 81 insertions(+), 5 deletions(-)

@@ -1,0 +1,6 @@
+hits 2
+own_check lint exit 0 test exit 0 typecheck exit 0 
+     × Density: choosing Compact highlights it, not Comfortable, on the click 137ms
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+        Tests  1 failed | 2 skipped (3)
+browser {"density_compact": [false, ""]}

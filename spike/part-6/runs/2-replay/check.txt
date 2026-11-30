@@ -1,0 +1,49 @@
+
+> harbor-desk@0.0.0 check
+> npm run lint && npm test && npm run build
+
+
+> harbor-desk@0.0.0 lint
+> oxlint
+
+.agents/skills/statechart/scripts/pipeline.ts:7:8: warning eslint(no-unused-vars): Type 'Chart' is imported but never used. help: Consider removing this import.
+.agents/skills/statechart/scripts/test/chart.test.ts:20:8: warning eslint(no-unused-vars): Type 'Lasso' is imported but never used. help: Consider removing this import.
+.agents/skills/statechart/scripts/test/chart.test.ts:24:3: warning eslint(no-unused-vars): Identifier 'ruleKey' is imported but never used. help: Consider removing this import.
+.agents/skills/statechart/scripts/test/chart.test.ts:27:8: warning eslint(no-unused-vars): Type 'State' is imported but never used. help: Consider removing this import.
+.agents/skills/statechart/scripts/test/chart.test.ts:74:7: warning eslint(no-unused-vars): Variable 'lookup' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+
+> harbor-desk@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 <repo>
+
+ ❯ src/SyncIndicator.test.tsx (4 tests | 1 failed) 92ms
+   × an earlier sync that finishes first does not replace your latest sync on the badge 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/SyncIndicator.test.tsx > an earlier sync that finishes first does not replace your latest sync on the badge
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  Syncing…
+Received:
+  Synced
+ ❯ src/SyncIndicator.test.tsx:65:31
+     63|
+     64|   await act(async () => syncs[0].resolve())
+     65|   expect(getByRole('status')).toHaveTextContent('Syncing…')
+       |                               ^
+     66|   expect(getByRole('status')).toHaveClass('is-syncing')
+     67| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 9 passed (10)
+   Start at  14:20:38
+   Duration  705ms (environment 72%, tests 14%, import 11%, transform 3%, worker 1%)
+
+exit 1

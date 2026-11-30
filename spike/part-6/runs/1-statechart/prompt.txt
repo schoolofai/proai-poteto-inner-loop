@@ -1,0 +1,1 @@
+/statechart Model the Sync now button and the sync badge in src/SyncIndicator.tsx and src/sync.ts. The rule: the badge always shows the result of the most recent sync you started.

@@ -1,0 +1,1 @@
+Replay that bug path against the real code as a test, one step per arrow.

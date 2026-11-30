@@ -1,0 +1,31 @@
+diff --git a/src/SyncIndicator.tsx b/src/SyncIndicator.tsx
+index a51aa44..af620fa 100644
+--- a/src/SyncIndicator.tsx
++++ b/src/SyncIndicator.tsx
+@@ -1,4 +1,4 @@
+-import { useState } from 'react'
++import { useRef, useState } from 'react'
+ import { startSync, type SyncTransport } from './sync'
+ 
+ export type SyncStatus = 'idle' | 'syncing' | 'synced' | 'failed'
+@@ -16,12 +16,18 @@ type Props = {
+ 
+ export function SyncIndicator({ transport }: Props) {
+   const [status, setStatus] = useState<SyncStatus>('idle')
++  const latestSync = useRef(0)
+ 
+   function syncNow() {
++    latestSync.current += 1
++    const sync = latestSync.current
++    const settle = (result: SyncStatus) => {
++      if (sync === latestSync.current) setStatus(result)
++    }
+     setStatus('syncing')
+     startSync(transport).then(
+-      () => setStatus('synced'),
+-      () => setStatus('failed'),
++      () => settle('synced'),
++      () => settle('failed'),
+     )
+   }
+ 

@@ -1,21 +1,38 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Sidebar } from './Sidebar'
 import { SearchField } from './SearchField'
 import { PriorityFilter } from './PriorityFilter'
+import { ArchiveButton } from './ArchiveButton'
 import { SyncIndicator } from './SyncIndicator'
 import { ViewToggle, type ViewMode } from './ViewToggle'
-import { FOLDERS, folderLabel, type FolderId } from './folders'
+import { FOLDERS, archiveFolder, folderLabel, type FolderId } from './folders'
+
+const ARCHIVE_ACTIVE_MS = 300
 
 export function App() {
   const [selected, setSelected] = useState<FolderId>('inbox')
   const [query, setQuery] = useState('')
   const [priorityOnly, setPriorityOnly] = useState(false)
   const [view, setView] = useState<ViewMode>('list')
-  const current = FOLDERS.find((folder) => folder.id === selected)!
+  const [folders, setFolders] = useState(FOLDERS)
+  const [archiving, setArchiving] = useState(false)
+  const current = folders.find((folder) => folder.id === selected)!
+
+  useEffect(() => {
+    if (!archiving) return
+    const timer = window.setTimeout(() => setArchiving(false), ARCHIVE_ACTIVE_MS)
+    return () => window.clearTimeout(timer)
+  }, [archiving])
+
+  function archiveCurrent() {
+    if (selected === 'archive') return
+    setFolders((value) => archiveFolder(value, selected))
+    setArchiving(true)
+  }
 
   return (
     <div className="app">
-      <Sidebar selected={selected} onSelect={setSelected} />
+      <Sidebar selected={selected} onSelect={setSelected} folders={folders} />
       <main className="panel">
         <header className="toolbar">
           <SearchField value={query} onChange={setQuery} />
@@ -23,6 +40,7 @@ export function App() {
             active={priorityOnly}
             onToggle={() => setPriorityOnly((value) => !value)}
           />
+          <ArchiveButton active={archiving} onArchive={archiveCurrent} />
           <ViewToggle view={view} onChange={setView} />
           <SyncIndicator online />
         </header>

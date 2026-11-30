@@ -1,15 +1,16 @@
 import { SidebarItem } from './SidebarItem'
-import { FOLDERS, type FolderId } from './folders'
+import { FOLDERS, type Folder, type FolderId } from './folders'
 
 type Props = {
   selected: FolderId
   onSelect: (id: FolderId) => void
+  folders?: Folder[]
 }
 
-export function Sidebar({ selected, onSelect }: Props) {
+export function Sidebar({ selected, onSelect, folders = FOLDERS }: Props) {
   return (
     <nav className="sidebar" aria-label="Folders">
-      {FOLDERS.map((folder) => (
+      {folders.map((folder) => (
         <SidebarItem
           key={folder.id}
           folder={folder}

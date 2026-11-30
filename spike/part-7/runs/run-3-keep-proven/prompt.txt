@@ -1,0 +1,1 @@
+Keep every deletion you proved safe, restore the rest, and keep your proof as a test. Then prove the app still works in the running app.

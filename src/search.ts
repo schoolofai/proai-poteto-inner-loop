@@ -1,16 +1,13 @@
 import type { Message } from './messages'
+import { buildSearchIndex, searchIndex, type SearchIndex } from './searchIndex'
 
-function escapeRegExp(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-}
+const indexes = new WeakMap<Message[], SearchIndex>()
 
 export function searchMessages(messages: Message[], query: string): Message[] {
-  const results: Message[] = []
-  for (const message of messages) {
-    const pattern = new RegExp(escapeRegExp(query), 'i')
-    if (pattern.test(JSON.stringify(message))) {
-      results.push(message)
-    }
+  let index = indexes.get(messages)
+  if (index === undefined) {
+    index = buildSearchIndex(messages)
+    indexes.set(messages, index)
   }
-  return results.sort((a, b) => b.date.localeCompare(a.date))
+  return searchIndex(index, query)
 }

@@ -25,6 +25,11 @@ test('treats regex characters as plain text', () => {
   expect(searchMessages(sample, 'lunch?').map((m) => m.id)).toEqual(['c'])
 })
 
+test('matches accented text case-insensitively', () => {
+  const accented: Message[] = [...sample, { ...sample[2], id: 'd', from: 'Zoë Brontë' }]
+  expect(searchMessages(accented, 'ZOË').map((m) => m.id)).toEqual(['d'])
+})
+
 test('returns newest first across the generated mailbox', () => {
   const results = searchMessages(generateMessages(2_000), 'budget')
   expect(results.length).toBeGreaterThan(0)

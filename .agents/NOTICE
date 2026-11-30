@@ -1,4 +1,4 @@
-The files under `.agents/skills/` and `.agents/LICENSE` are an unmodified
+The files under `.agents/skills/`, `.cursor/agents/` and `.agents/LICENSE` are an unmodified
 copy of selected skills from pstack, by Lauren Tan, originally distributed
 in the Cursor plugins repository under the MIT License:
 

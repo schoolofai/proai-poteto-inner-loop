@@ -58,6 +58,20 @@ test('folder selection follows changed state immediately', () => {
   hasClass(next, 'is-active', false)
 })
 
+test('unread badge pulses on a fresh element each time the count rises', () => {
+  const { getByRole, getByTestId } = render(<App />)
+  const badge = () => getByTestId('folder-inbox').querySelector('[data-testid="unread-badge"]')!
+  hasClass(badge(), 'pulse', false)
+  let previous = badge()
+  for (let i = 0; i < 2; i++) {
+    fireEvent.click(getByRole('button', { name: 'Simulate new message' }))
+    hasClass(badge(), 'pulse')
+    hasClass(badge(), 'has-unread')
+    expect(badge()).not.toBe(previous)
+    previous = badge()
+  }
+})
+
 test('sync styling follows online prop changes immediately', () => {
   const { getByRole, rerender } = render(<SyncIndicator online />)
   for (const online of [false, true]) {

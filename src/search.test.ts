@@ -25,6 +25,39 @@ test('treats regex characters as plain text', () => {
   expect(searchMessages(sample, 'lunch?').map((m) => m.id)).toEqual(['c'])
 })
 
+test('finds one- and two-character queries', () => {
+  expect(searchMessages(sample, 'Q')).toEqual([])
+  expect(searchMessages(sample, '?').map((m) => m.id)).toEqual(['c'])
+  expect(searchMessages(sample, 'rS').map((m) => m.id)).toEqual(['c'])
+})
+
+test('matches non-ASCII text case-insensitively', () => {
+  const accented: Message[] = [
+    { ...sample[0], id: 'z', from: 'Zoë Ångström', body: 'Café notes.' },
+    ...sample,
+  ]
+  expect(searchMessages(accented, 'ÅNGSTRÖM').map((m) => m.id)).toEqual(['z'])
+  expect(searchMessages(accented, 'zoë').map((m) => m.id)).toEqual(['z'])
+  expect(searchMessages(accented, 'é not').map((m) => m.id)).toEqual(['z'])
+  expect(searchMessages(accented, 'CAF').map((m) => m.id)).toEqual(['z'])
+})
+
+test('finds a phrase deep inside a very long message', () => {
+  const filler = 'lorem ipsum '.repeat(10_000)
+  const long: Message[] = [{ ...sample[2], body: `${filler}Signed Contract ${filler}` }, sample[0]]
+  expect(searchMessages(long, 'signed contract').map((m) => m.id)).toEqual(['c'])
+})
+
+test('matches the same messages as a case-insensitive scan of each message', () => {
+  const mailbox = generateMessages(2_000)
+  for (const query of ['b', 'Bu', 'budget', 'ADA BYRNE', 'sign-off from finance', '2026-03', 'inbox', 'xq']) {
+    const expected = mailbox
+      .filter((message) => JSON.stringify(message).toLowerCase().includes(query.toLowerCase()))
+      .sort((a, b) => b.date.localeCompare(a.date))
+    expect(searchMessages(mailbox, query)).toEqual(expected)
+  }
+})
+
 test('returns newest first across the generated mailbox', () => {
   const results = searchMessages(generateMessages(2_000), 'budget')
   expect(results.length).toBeGreaterThan(0)

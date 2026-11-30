@@ -19,19 +19,28 @@ test('initial selection, unread badges, sync and view are styled immediately', (
   }
   hasClass(getByRole('status'), 'is-online')
   hasClass(getByRole('button', { name: 'List' }), 'is-active')
+  hasClass(getByRole('button', { name: 'Comfortable' }), 'is-active')
+  hasClass(getByRole('button', { name: 'Compact' }), 'is-active', false)
+  hasClass(getByRole('main'), 'compact', false)
 })
 
 test('toolbar classes follow each interaction immediately in both directions', () => {
   const { getByRole } = render(<App />)
   const panel = getByRole('main')
-  for (const [label, panelClass] of [['Compact', 'compact'], ['Priority only', null]] as const) {
-    const button = getByRole('button', { name: label })
-    for (const active of [true, false]) {
-      fireEvent.click(button)
-      expect(button.getAttribute('aria-pressed')).toBe(String(active))
-      hasClass(button, 'is-active', active)
-      if (panelClass) hasClass(panel, panelClass, active)
+  const priority = getByRole('button', { name: 'Priority only' })
+  for (const active of [true, false]) {
+    fireEvent.click(priority)
+    expect(priority.getAttribute('aria-pressed')).toBe(String(active))
+    hasClass(priority, 'is-active', active)
+  }
+  for (const label of ['Compact', 'Comfortable']) {
+    fireEvent.click(getByRole('button', { name: label }))
+    for (const option of ['Compact', 'Comfortable']) {
+      const button = getByRole('button', { name: option })
+      expect(button.getAttribute('aria-pressed')).toBe(String(option === label))
+      hasClass(button, 'is-active', option === label)
     }
+    hasClass(panel, 'compact', label === 'Compact')
   }
   const search = getByRole('searchbox')
   fireEvent.focus(search)

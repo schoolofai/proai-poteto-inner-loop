@@ -61,6 +61,10 @@ body { margin: 0; }
 
 .panel h1 { margin-top: 16px; }
 
+.panel.compact { padding: 12px 16px 16px; }
+
+.panel.compact h1 { margin-top: 8px; }
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -85,7 +89,7 @@ body { margin: 0; }
 }
 
 .priority-filter,
-.compact-toggle,
+.density-btn,
 .view-btn {
   border: 1px solid #c5d0dc;
   border-radius: 8px;
@@ -97,13 +101,14 @@ body { margin: 0; }
 }
 
 .priority-filter.is-active,
-.compact-toggle.is-active,
+.density-btn.is-active,
 .view-btn.is-active {
   background: #2f6fad;
   border-color: #2f6fad;
   color: white;
 }
 
+.density-toggle,
 .view-toggle {
   display: inline-flex;
   gap: 4px;

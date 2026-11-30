@@ -3,6 +3,7 @@ import { Sidebar } from './Sidebar'
 import { SearchField } from './SearchField'
 import { PriorityFilter } from './PriorityFilter'
 import { SyncIndicator } from './SyncIndicator'
+import { DensityToggle, type Density } from './DensityToggle'
 import { ViewToggle, type ViewMode } from './ViewToggle'
 import { FOLDERS, folderLabel, type FolderId } from './folders'
 
@@ -14,7 +15,7 @@ export function App() {
   const [selected, setSelected] = useState<FolderId>('inbox')
   const [query, setQuery] = useState('')
   const [priorityOnly, setPriorityOnly] = useState(false)
-  const [compact, setCompact] = useState(false)
+  const [density, setDensity] = useState<Density>('comfortable')
   const [view, setView] = useState<ViewMode>('list')
   const [unread, setUnread] = useState(INITIAL_UNREAD)
   const currentUnread = unread[selected]
@@ -22,21 +23,14 @@ export function App() {
   return (
     <div className="app">
       <Sidebar selected={selected} unread={unread} onSelect={setSelected} />
-      <main className={compact ? 'panel compact' : 'panel'}>
+      <main className={density === 'compact' ? 'panel compact' : 'panel'}>
         <header className="toolbar">
           <SearchField value={query} onChange={setQuery} />
           <PriorityFilter
             active={priorityOnly}
             onToggle={() => setPriorityOnly((value) => !value)}
           />
-          <button
-            type="button"
-            className={compact ? 'compact-toggle is-active' : 'compact-toggle'}
-            aria-pressed={compact}
-            onClick={() => setCompact((value) => !value)}
-          >
-            Compact
-          </button>
+          <DensityToggle density={density} onChange={setDensity} />
           <ViewToggle view={view} onChange={setView} />
           <SyncIndicator online />
         </header>

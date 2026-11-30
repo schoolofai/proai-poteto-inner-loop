@@ -7,7 +7,9 @@ cp "$B/prompts/run-$NAME.txt" "$OUT/prompt.txt"
 date -Iseconds > "$OUT/started_at.txt"
 cd "$WT"
 for attempt in 1 2 3 4; do
-env -u __CURSOR_SANDBOX_ENV_RESTORE -i HOME="$HOME" USER="$USER" PATH="$PATH" TERM=xterm-256color LANG=C.UTF-8 \
+# Scrub secrets + the sandbox env-restore var (same as Part 4), then run with an env -i allowlist.
+UNSET_ARGS=$(env | cut -d= -f1 | grep -E 'KEY|TOKEN|SECRET|PASSW|CREDENTIAL|__CURSOR_SANDBOX_ENV_RESTORE' | sed 's/^/-u /' | tr '\n' ' ')
+env $UNSET_ARGS -u __CURSOR_SANDBOX_ENV_RESTORE -i HOME="$HOME" USER="$USER" PATH="$PATH" TERM=xterm-256color LANG=C.UTF-8 \
   agent -p --output-format stream-json --trust --force --model claude-opus-5-5-high "$(cat "$OUT/prompt.txt")" > "$OUT/stream.jsonl" 2> "$OUT/stderr.txt" || echo "agent exit $?" >> "$OUT/stderr.txt"
 if [ -s "$OUT/stream.jsonl" ] || ! grep -q 'TLS connection' "$OUT/stderr.txt"; then break; fi
 echo "attempt $attempt: TLS abort before any output, retrying" >> "$OUT/retries.txt"; sleep 10

@@ -5,6 +5,9 @@ import { PriorityFilter } from './PriorityFilter'
 import { SyncIndicator } from './SyncIndicator'
 import { ViewToggle, type ViewMode } from './ViewToggle'
 import { FOLDERS, folderLabel, type FolderId } from './folders'
+import { MESSAGES } from './messages'
+import { searchMessages } from './search'
+import { SearchResults } from './SearchResults'
 
 const INITIAL_UNREAD = Object.fromEntries(
   FOLDERS.map((folder) => [folder.id, folder.unread]),
@@ -18,6 +21,7 @@ export function App() {
   const [view, setView] = useState<ViewMode>('list')
   const [unread, setUnread] = useState(INITIAL_UNREAD)
   const currentUnread = unread[selected]
+  const results = searchMessages(MESSAGES, query)
 
   return (
     <div className="app">
@@ -60,6 +64,7 @@ export function App() {
           {priorityOnly ? ' Priority messages only.' : ''}
           {query ? ` Filtered by “${query}”.` : ''}
         </p>
+        <SearchResults results={results} />
       </main>
     </div>
   )

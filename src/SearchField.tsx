@@ -13,12 +13,12 @@ export function SearchField({ value, onChange }: Props) {
       type="search"
       className={focused ? 'search-field is-focused' : 'search-field'}
       data-testid="search-field"
-      placeholder="Search this folder"
+      placeholder="Search all messages"
       value={value}
       onChange={(event) => onChange(event.target.value)}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
-      aria-label="Search this folder"
+      aria-label="Search all messages"
     />
   )
 }

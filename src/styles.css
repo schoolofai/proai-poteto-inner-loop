@@ -148,3 +148,36 @@ body { margin: 0; }
   color: #2f6fad;
   cursor: pointer;
 }
+
+.search-results {
+  margin-top: 16px;
+}
+
+.result-count {
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.search-results ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: 160px 1fr 110px;
+  gap: 12px;
+  padding: 6px 8px;
+  border-bottom: 1px solid #e6e2d8;
+  font-size: 14px;
+}
+
+.result.is-priority .result-subject {
+  font-weight: 600;
+}
+
+.result-date {
+  color: #7a7468;
+  text-align: right;
+}

@@ -6,17 +6,22 @@ import { SyncIndicator } from './SyncIndicator'
 import { ViewToggle, type ViewMode } from './ViewToggle'
 import { FOLDERS, folderLabel, type FolderId } from './folders'
 
+const INITIAL_UNREAD = Object.fromEntries(
+  FOLDERS.map((folder) => [folder.id, folder.unread]),
+) as Record<FolderId, number>
+
 export function App() {
   const [selected, setSelected] = useState<FolderId>('inbox')
   const [query, setQuery] = useState('')
   const [priorityOnly, setPriorityOnly] = useState(false)
   const [compact, setCompact] = useState(false)
   const [view, setView] = useState<ViewMode>('list')
-  const current = FOLDERS.find((folder) => folder.id === selected)!
+  const [unread, setUnread] = useState(INITIAL_UNREAD)
+  const currentUnread = unread[selected]
 
   return (
     <div className="app">
-      <Sidebar selected={selected} onSelect={setSelected} />
+      <Sidebar selected={selected} unread={unread} onSelect={setSelected} />
       <main className={compact ? 'panel compact' : 'panel'}>
         <header className="toolbar">
           <SearchField value={query} onChange={setQuery} />
@@ -35,11 +40,21 @@ export function App() {
           <ViewToggle view={view} onChange={setView} />
           <SyncIndicator online />
         </header>
+        {import.meta.env.DEV && (
+          <button
+            type="button"
+            className="simulate-message"
+            // bump unread count
+            onClick={() => setUnread((counts) => ({ ...counts, inbox: counts.inbox + 1 }))}
+          >
+            Simulate new message
+          </button>
+        )}
         <h1>{folderLabel(selected)}</h1>
         <p>
-          {current.unread === 0
+          {currentUnread === 0
             ? 'No unread messages.'
-            : `${current.unread} unread in this folder.`}
+            : `${currentUnread} unread in this folder.`}
         </p>
         <p className="view-copy" data-testid="view-copy">
           {view === 'list' ? 'Showing a list of messages.' : 'Showing the preview pane.'}

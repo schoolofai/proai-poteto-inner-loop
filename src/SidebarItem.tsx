@@ -3,11 +3,12 @@ import type { Folder } from './folders'
 
 type Props = {
   folder: Folder
+  unread: number
   selected: boolean
   onSelect: (id: Folder['id']) => void
 }
 
-export function SidebarItem({ folder, selected, onSelect }: Props) {
+export function SidebarItem({ folder, unread, selected, onSelect }: Props) {
   return (
     <button
       type="button"
@@ -17,7 +18,7 @@ export function SidebarItem({ folder, selected, onSelect }: Props) {
       onClick={() => onSelect(folder.id)}
     >
       <span>{folder.label}</span>
-      <StatusBadge count={folder.unread} />
+      <StatusBadge count={unread} />
     </button>
   )
 }

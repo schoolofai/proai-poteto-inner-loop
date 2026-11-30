@@ -1,27 +1,34 @@
-import { useState } from 'react'
+import { useState, useTransition } from 'react'
 import { Sidebar } from './Sidebar'
 import { SearchField } from './SearchField'
 import { PriorityFilter } from './PriorityFilter'
+import { MarkAllReadButton } from './MarkAllReadButton'
 import { SyncIndicator } from './SyncIndicator'
 import { ViewToggle, type ViewMode } from './ViewToggle'
-import { FOLDERS, folderLabel, type FolderId } from './folders'
+import { FOLDERS, folderLabel, markAllRead, type FolderId } from './folders'
 
 export function App() {
   const [selected, setSelected] = useState<FolderId>('inbox')
   const [query, setQuery] = useState('')
   const [priorityOnly, setPriorityOnly] = useState(false)
   const [view, setView] = useState<ViewMode>('list')
-  const current = FOLDERS.find((folder) => folder.id === selected)!
+  const [folders, setFolders] = useState(FOLDERS)
+  const [markingRead, startMarkingRead] = useTransition()
+  const current = folders.find((folder) => folder.id === selected)!
 
   return (
     <div className="app">
-      <Sidebar selected={selected} onSelect={setSelected} />
+      <Sidebar selected={selected} onSelect={setSelected} folders={folders} />
       <main className="panel">
         <header className="toolbar">
           <SearchField value={query} onChange={setQuery} />
           <PriorityFilter
             active={priorityOnly}
             onToggle={() => setPriorityOnly((value) => !value)}
+          />
+          <MarkAllReadButton
+            active={markingRead}
+            onMarkAllRead={() => startMarkingRead(() => setFolders(markAllRead))}
           />
           <ViewToggle view={view} onChange={setView} />
           <SyncIndicator online />

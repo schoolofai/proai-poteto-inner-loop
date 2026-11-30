@@ -12,6 +12,10 @@ export const FOLDERS: Folder[] = [
   { id: 'drafts', label: 'Drafts', unread: 1 },
 ]
 
+export function markAllRead(folders: Folder[]): Folder[] {
+  return folders.map((folder) => ({ ...folder, unread: 0 }))
+}
+
 export function folderLabel(id: FolderId): string {
   const found = FOLDERS.find((folder) => folder.id === id)
   if (!found) {

@@ -1,6 +1,6 @@
 # Part 3: Stop your AI agent hiding excuses in code comments
 
-Companion notes for Part 3 of the ProAI Clips series *Apply Viral Poteto AIE Talk Patterns One Skill at a Time*: install steps, every prompt, both transcripts, Comment Sicko's report, the diffs, and source links. Video link coming soon.
+Companion notes for Part 3 of the ProAI Clips series *Apply Viral Poteto AIE Talk Patterns One Skill at a Time*: install steps, every prompt, both transcripts, Comment Sicko's report, the diffs, and source links. Watch the video: [Part 3 on YouTube](https://youtu.be/cBOq7B1QZ34).
 
 **pstack version used in the video:** 0.15.48, as published on [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) (snapshot `ca782ed8b3c2c521cead8e1720d55c3a5dbf2347`). From this part on the demos run in **Cursor**. See [`.agents/UPSTREAM.md`](../.agents/UPSTREAM.md).
 

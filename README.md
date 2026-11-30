@@ -4,7 +4,7 @@ Starter repo for **Apply Viral Poteto AIE Talk Patterns One Skill at a Time** (P
 
 - **Part 1: Harden the Inner Loop First.** Watch the video: [Part 1 on YouTube](https://youtu.be/voDkLapQyxE).
 - **Part 2: Every Correction Becomes a Check.** Watch the video: [Part 2 on YouTube](https://youtu.be/C7jhDEtBQIE).
-- **Part 3: Stop Your AI Agent Hiding Excuses in Code Comments** (`/no-comments`, in Cursor). Video link coming soon. Notes: [docs/part-3-no-comments.md](docs/part-3-no-comments.md).
+- **Part 3: Stop Your AI Agent Hiding Excuses in Code Comments** (`/no-comments`, in Cursor). Watch the video: [Part 3 on YouTube](https://youtu.be/cBOq7B1QZ34). Notes: [docs/part-3-no-comments.md](docs/part-3-no-comments.md).
 
 Harbor Desk is a small React + TypeScript mail app with a messy house style planted on purpose: a shared helper that waits 40 ms and then toggles a visual class, a contributing note that tells you to keep using it, and a List / Preview toggle whose highlight does not stay. The video asks a coding agent for a "quick fix" with and without Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack) skills installed, shows that a messy repo can beat even the skill, then locks the lesson into the repo with a check.
 

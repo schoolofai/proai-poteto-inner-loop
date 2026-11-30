@@ -1,0 +1,3 @@
+src/StatusBadge.tsx:19:8: error eslint(no-restricted-properties): 'classList' is restricted from being used. help: Derive visual classes from React state in JSX className; do not mutate DOM classes.
+src/StatusBadge.tsx:21:8: error eslint(no-restricted-properties): 'classList' is restricted from being used. help: Derive visual classes from React state in JSX className; do not mutate DOM classes.
+exit 1

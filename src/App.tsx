@@ -3,6 +3,7 @@ import { Sidebar } from './Sidebar'
 import { SearchField } from './SearchField'
 import { PriorityFilter } from './PriorityFilter'
 import { SyncIndicator } from './SyncIndicator'
+import { fakeTransport, planFromQuery } from './sync'
 import { ViewToggle, type ViewMode } from './ViewToggle'
 import { FOLDERS, folderLabel, type FolderId } from './folders'
 
@@ -17,6 +18,7 @@ export function App() {
   const [compact, setCompact] = useState(false)
   const [view, setView] = useState<ViewMode>('list')
   const [unread, setUnread] = useState(INITIAL_UNREAD)
+  const [transport] = useState(() => fakeTransport(planFromQuery(window.location.search)))
   const currentUnread = unread[selected]
 
   return (
@@ -38,7 +40,7 @@ export function App() {
             Compact
           </button>
           <ViewToggle view={view} onChange={setView} />
-          <SyncIndicator online />
+          <SyncIndicator transport={transport} />
         </header>
         {import.meta.env.DEV && (
           <button

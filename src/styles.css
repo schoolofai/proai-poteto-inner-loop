@@ -109,8 +109,23 @@ body { margin: 0; }
   gap: 4px;
 }
 
-.sync-indicator {
+.sync {
   margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sync-now {
+  padding: 4px 10px;
+  border: 1px solid #b8c4d0;
+  border-radius: 6px;
+  background: white;
+  color: #10233a;
+  cursor: pointer;
+}
+
+.sync-indicator {
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 0.85rem;
@@ -118,9 +133,19 @@ body { margin: 0; }
   background: #d8dee6;
 }
 
-.sync-indicator.is-online {
+.sync-indicator.is-syncing {
+  color: #10233a;
+  background: #cfe0f3;
+}
+
+.sync-indicator.is-synced {
   color: #0c4a2d;
   background: #b7e4c7;
+}
+
+.sync-indicator.is-failed {
+  color: #7a1c1c;
+  background: #f5c6c6;
 }
 
 .view-copy {

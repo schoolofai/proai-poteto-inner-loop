@@ -2,7 +2,6 @@ import '@testing-library/jest-dom/vitest'
 import { afterEach, expect, test } from 'vitest'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import { App } from './App'
-import { SyncIndicator } from './SyncIndicator'
 
 afterEach(cleanup)
 
@@ -17,7 +16,7 @@ test('initial selection, unread badges, sync and view are styled immediately', (
   for (const badge of getAllByTestId('unread-badge')) {
     hasClass(badge, 'has-unread', badge.textContent !== '')
   }
-  hasClass(getByRole('status'), 'is-online')
+  hasClass(getByRole('status'), 'is-idle')
   hasClass(getByRole('button', { name: 'List' }), 'is-active')
 })
 
@@ -69,13 +68,5 @@ test('unread badge pulses on a fresh element each time the count rises', () => {
     hasClass(badge(), 'has-unread')
     expect(badge()).not.toBe(previous)
     previous = badge()
-  }
-})
-
-test('sync styling follows online prop changes immediately', () => {
-  const { getByRole, rerender } = render(<SyncIndicator online />)
-  for (const online of [false, true]) {
-    rerender(<SyncIndicator online={online} />)
-    hasClass(getByRole('status'), 'is-online', online)
   }
 })

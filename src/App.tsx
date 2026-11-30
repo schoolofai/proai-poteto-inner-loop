@@ -44,7 +44,6 @@ export function App() {
           <button
             type="button"
             className="simulate-message"
-            // bump unread count
             onClick={() => setUnread((counts) => ({ ...counts, inbox: counts.inbox + 1 }))}
           >
             Simulate new message

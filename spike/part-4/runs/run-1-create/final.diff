@@ -1,0 +1,713 @@
+diff --git a/.cursor/skills/verify-harbor-desk/SKILL.md b/.cursor/skills/verify-harbor-desk/SKILL.md
+new file mode 100644
+index 0000000..2386873
+--- /dev/null
++++ b/.cursor/skills/verify-harbor-desk/SKILL.md
+@@ -0,0 +1,84 @@
++---
++name: verify-harbor-desk
++description: Launch and drive the real Harbor Desk web UI (Vite + React folder sidebar and toolbar) in headless Chrome to prove user-visible behavior with ARIA snapshots, screenshots, and computed styles. Use when verifying a change to Harbor Desk's sidebar, unread badges, toolbar controls, or visual-state classes in a real browser rather than jsdom.
++---
++
++# Verify Harbor Desk
++
++Harbor Desk is a single-page Vite + React app with no backend: a `Folders` sidebar with unread badges and a toolbar (search, `Priority only`, `Compact`, `List`/`Preview` view toggle, `Synced` status). All state is in memory, so reloading the page resets it. The only surface is the browser. `npm test` runs jsdom unit tests, but those do no layout and cannot see things like one element sitting on top of another. This skill drives a real Chrome.
++
++Each run owns one Vite dev server and one headless Chrome. Both use free ports and their own profile directory, so several runs can work side by side and none of them touches the user's own browser or dev server. Run every command from the repo root.
++
++Requirements: Node + `npm` (the repo's `node_modules`, installed by launch if missing), `python3` with the `playwright` package (`pip install playwright`; no browser download needed), and a system Chrome or Chromium (`CHROME=/path` to override). The scripts also use `ss`, `curl`, and `setsid`.
++
++## Launch
++
++```bash
++S=.cursor/skills/verify-harbor-desk/scripts
++RUN=hd-$(date +%H%M%S)          # any unused id
++$S/launch.sh "$RUN"
++D="$S/drive.py $RUN"            # shorthand used by every feature recipe
++```
++
++`launch.sh` runs the repo's own `npm run dev -- --host 127.0.0.1 --port <free> --strictPort` and starts headless Chrome with remote debugging and a 1280x800 window. That gives a 1280x713 page viewport, because headless Chrome still reserves space for the window frame. It then waits for Vite's `Local:` line, for the page HTML to contain `<title>Harbor Desk</title>`, and for Chrome's CDP endpoint. It loads the app and requires the `Folders` navigation to render. It prints `READY` with `APP_URL` and `EVIDENCE` only once the app is usable. If launch fails, read `/tmp/verify-harbor-desk/runs/$RUN/*.log` and then run cleanup anyway.
++
++The dev server is required: the `Simulate new message` control exists only in dev builds (`import.meta.env.DEV`). Don't verify against `npm run preview`.
++
++## Doctor
++
++```bash
++$S/doctor.sh "$RUN"
++```
++
++This check is read-only. It verifies that both process groups are alive, that the app and CDP ports belong to this run's processes, and that Vite's working directory is this checkout (it prints the HEAD commit and whether `src` is dirty). It also checks that the URL serves Harbor Desk from a Vite dev server and that the tab shows the rendered `Folders` sidebar. Run it before the first drive, after any failed drive, and whenever something looks off. If doctor says the tab is somewhere else, run `$D goto /`. If any other check fails, run cleanup and launch again rather than driving a half-dead instance.
++
++## Drive
++
++`drive.py <run> <command>` reattaches to the run's single Chrome tab on every call. That means app state carries over between commands until `goto` reloads the page. Locate elements by `--role R --name "exact accessible name"` or `--testid T`, and narrow with `--within TESTID`.
++
++| Command | What it does |
++| --- | --- |
++| `$D goto [/]` | Load the app with fresh in-memory state (Inbox selected, unread Inbox 3 / Sent 0 / Drafts 1). |
++| `$D click --role button --name "Compact"` | Real mouse click (Playwright actionability checks included). Exits 1 with `error` and `blockers` if another element intercepts the click. |
++| `$D fill --role searchbox --name "Search this folder" --value inv` | Types into the field. |
++| `$D press --key Tab` | Key press on whatever has focus. Use it for keyboard paths. |
++| `$D inspect --testid folder-sent --style background-color --expect-class is-active --expect-attr aria-current=page` | Prints JSON with the element's text, value, class, `aria-pressed`, `aria-current`, focus, and the requested computed styles. `--expect-class`, `--expect-no-class`, `--expect-text`, and `--expect-attr NAME=VALUE` make it exit 1 on a mismatch (`NAME=` means the attribute must be absent). It reads state immediately, without waiting, so a class that shows up late counts as a failure. |
++| `$D snapshot --path <feature>/x.aria.yml` | ARIA snapshot of the whole page. |
++| `$D screenshot --path <feature>/x.png` | Viewport PNG. |
++
++Stable handles in this app:
++
++- Folders: `--testid folder-inbox`, `folder-sent`, `folder-drafts`. Their accessible names include the count (`Inbox 3`), so don't locate them by name.
++- Badges: `--testid unread-badge --within folder-<id>`.
++- Toolbar: role `searchbox` named `Search this folder`. Buttons named `Priority only`, `Compact`, `List`, `Preview`, and `Simulate new message`. Role `status` (testid `sync-indicator`).
++- Content: role `heading` with the folder name, and `--testid view-copy`.
++
++Per-feature recipes live in [`features/`](features/README.md). Read the index first.
++
++## Evidence
++
++Everything for a run goes under `/tmp/verify-harbor-desk/evidence/$RUN/` (set `VERIFY_HD_ROOT` to move the whole tree). Relative `--path` values resolve there. `drive.py` appends every command it runs to `actions.jsonl`, with its argv, exit code, and resulting element state. Cleanup copies `vite.log` and `chrome.log` into `logs/`. Chrome's log includes the page's console output. Filter it to the app with `grep CONSOLE logs/chrome.log | grep "$APP_URL"`, because an installed extension also writes there.
++
++Proof standards:
++
++- Drive the real user path: mouse clicks and keyboard input on visible controls. Never call React internals or set classes from the page. The `Simulate new message` button is the app's own dev control for new mail, so it counts as a user path for badge behavior.
++- Capture the action and the resulting state. `inspect` before and after the action, then take a `snapshot` (and a `screenshot` when layout matters) of the end state.
++- Visual-state claims need the class and the computed style. A class name alone doesn't prove the CSS applies.
++- A click that fails with `blockers` is a product failure on the mouse path. Don't work around it with `force`, the keyboard, or JavaScript and then report it as verified. Report the blocker. You may test the keyboard path separately and label it as the keyboard path.
++
++## Cleanup
++
++```bash
++$S/cleanup.sh "$RUN"
++```
++
++Cleanup stops only the two process groups recorded for this run (SIGTERM, then SIGKILL), copies the logs into the evidence dir, and deletes `/tmp/verify-harbor-desk/runs/$RUN` (pid files, Chrome profile). It never touches `evidence/`. Never kill by process name: other Chrome instances and dev servers on the machine belong to the user. Run cleanup after failed iterations too, then check that `ls /tmp/verify-harbor-desk/runs` no longer lists the run.
++
++## Helpers
++
++All helpers are in `scripts/` and are executable. `common.sh` is sourced by the others and is not run directly.
++
++- `launch.sh [run-id]` starts the run and waits until it is usable.
++- `doctor.sh <run-id>` runs the read-only health check.
++- `drive.py <run-id> <command> [...]` drives the tab and captures evidence. `drive.py <run-id> --help` lists the commands, and `drive.py <run-id> <command> --help` lists a command's flags.
++- `cleanup.sh <run-id>` tears the run down and keeps the evidence.
+diff --git a/.cursor/skills/verify-harbor-desk/features/README.md b/.cursor/skills/verify-harbor-desk/features/README.md
+new file mode 100644
+index 0000000..ccba724
+--- /dev/null
++++ b/.cursor/skills/verify-harbor-desk/features/README.md
+@@ -0,0 +1,38 @@
++# Harbor Desk verification map
++
++This directory is the maintained source for verifying Harbor Desk's user-facing behavior. Read this index before driving the app, then use the matching feature file as the recipe.
++
++## Baseline preconditions
++
++- A run launched with `.cursor/skills/verify-harbor-desk/scripts/launch.sh "$RUN"` printed `READY`.
++- `scripts/doctor.sh "$RUN"` passes and reports the checkout and commit under test.
++- `D=".cursor/skills/verify-harbor-desk/scripts/drive.py $RUN"` is set in the shell.
++- `$D goto /` has just loaded fresh state: `Inbox` selected, badges Inbox `3`, Sent empty, Drafts `1`, `List` view, no toggles pressed, empty search, `Synced` status.
++- The viewport is the launch default: 1280px wide (1280x713 page from a 1280x800 window). Toolbar layout, and therefore which controls are covered by other elements, depends on width.
++- Never drive an instance this run did not start.
++
++## Driving conventions
++
++- Start every recipe with `$D goto /`. There is no persistence, so reloading is the full reset and there is no seed data to restore.
++- Prefer roles with exact accessible names. Use `data-testid` handles where names change with state (folders, badges).
++- Assert each visual state with `inspect`, using `--expect-class` or `--expect-no-class` together with a `--style` that shows the CSS actually applied.
++- Check every toggle in both directions, on and back off.
++- Treat commands as literal. Keep quoted names unchanged.
++
++## Proof and skip reporting
++
++- Record the state before and after each action (`inspect` output is logged to `actions.jsonl`), then save a `snapshot` and a `screenshot` of the end state under `<feature-id>/`.
++- A click that returns `blockers` is a failure of that entry point. Report the blocking element. Do not report the entry point as verified through a different one.
++- Report an unreachable state with the path you tried and the missing precondition.
++
++## Feature entry contract
++
++Each feature file starts with an H1 and one paragraph describing the user-visible behavior. It then uses exactly four H2 sections, in order: `Sub-features`, `How to get to it (user POV)`, `Driving it with drive.py` (starting with `Preconditions:`), and `Gotchas`.
++
++## Features
++
++- [Folder navigation](./folder-navigation.md) covers selecting a folder from the sidebar, its active styling, and the heading and unread copy.
++- [Unread badges](./unread-badges.md) covers badge counts, empty badges, the `9+` cap, and the pulse when new mail arrives.
++- [Search and priority filter](./search-and-priority.md) covers the search field's focus styling and filter copy, and the `Priority only` toggle.
++- [Display options](./display-options.md) covers `Compact` density and the `List`/`Preview` view toggle.
++- [Sync indicator](./sync-indicator.md) covers the `Synced` status pinned to the top-right of the toolbar.
+diff --git a/.cursor/skills/verify-harbor-desk/features/display-options.md b/.cursor/skills/verify-harbor-desk/features/display-options.md
+new file mode 100644
+index 0000000..dbd52a0
+--- /dev/null
++++ b/.cursor/skills/verify-harbor-desk/features/display-options.md
+@@ -0,0 +1,35 @@
++# Display options
++
++Two toolbar controls change how the panel is presented. `Compact` toggles a denser panel. The `View` group switches between `List` and `Preview`, highlights the active option, and updates the description to `Showing a list of messages.` or `Showing the preview pane.`
++
++## Sub-features
++
++- `compact-toggle` sets the button pressed and highlighted, adds `compact` to the main panel, and reverses both on a second click.
++- `view-preview` makes `Preview` pressed and highlighted, un-highlights `List`, and shows `Showing the preview pane.`
++- `view-list` returns to `List` and `Showing a list of messages.`
++
++## How to get to it (user POV)
++
++- Click `Compact` in the toolbar.
++- Click `List` or `Preview` in the toolbar's `View` group.
++- Keyboard: Tab to any of these buttons and press Enter or Space.
++
++## Driving it with drive.py
++
++Preconditions:
++
++- Baseline state after `$D goto /` at the default 1280px-wide viewport.
++
++- **Compact on.** Run `$D click --role button --name Compact`, then `$D inspect --role button --name Compact --style background-color --expect-class is-active --expect-attr aria-pressed=true` and `$D inspect --role main --expect-class compact`.
++- **Compact off.** Click again, then `$D inspect --role button --name Compact --expect-no-class is-active --expect-attr aria-pressed=false` and `$D inspect --role main --expect-no-class compact`.
++- **Initial view.** Run `$D inspect --role button --name List --style background-color --expect-class is-active --expect-attr aria-pressed=true`.
++- **Switch to Preview (mouse).** Run `$D click --role button --name Preview`. Expected: exit 0, then `$D inspect --role button --name Preview --expect-class is-active`, `$D inspect --role button --name List --expect-no-class is-active`, and `$D inspect --testid view-copy --expect-text "Showing the preview pane."`.
++- **Back to List (mouse).** Run `$D click --role button --name List`, then `$D inspect --testid view-copy --expect-text "Showing a list of messages."`.
++- **Keyboard path (label it as such).** Run `$D goto /` and `$D click --role searchbox --name "Search this folder"`, then press Tab four times (`$D press --key Tab`) until `$D inspect --role button --name Preview` reports `"focused": true`. Run `$D press --key Enter`. Preview becomes active and the description switches.
++- **Proof.** Run `$D snapshot --path display-options/final.aria.yml` and `$D screenshot --path display-options/final.png`.
++
++## Gotchas
++
++- At 1280px wide (commit `83bcef2`) the mouse clicks on `List` and `Preview` fail. `drive.py` returns `blockers` naming `<span role="status" data-testid="sync-indicator" ...>Synced</span> intercepts pointer events`. The sync indicator's invisible `::before` area extends 160px to its left and covers the `View` group. This is a product bug, so report the mouse path as failing. Don't force the click. The keyboard path still works and must be reported separately.
++- jsdom unit tests pass despite this because jsdom does no layout or hit-testing. Only a real browser catches it.
++- `Compact` changes only the main panel's class. With no density CSS, the computed layout barely changes, so prove it with the `compact` class on `main` plus the pressed button styling.
+diff --git a/.cursor/skills/verify-harbor-desk/features/folder-navigation.md b/.cursor/skills/verify-harbor-desk/features/folder-navigation.md
+new file mode 100644
+index 0000000..9a3079a
+--- /dev/null
++++ b/.cursor/skills/verify-harbor-desk/features/folder-navigation.md
+@@ -0,0 +1,36 @@
++# Folder navigation
++
++The `Folders` sidebar lets a user switch between Inbox, Sent, and Drafts. The selected folder is highlighted and marked as the current page, and the main panel's heading and unread sentence follow the selection.
++
++## Sub-features
++
++- `nav-initial` loads with Inbox highlighted and current, with heading `Inbox` and `3 unread in this folder.`
++- `nav-select` highlights the clicked folder, un-highlights the previous one, and updates the heading.
++- `nav-unread-copy` shows `N unread in this folder.` or `No unread messages.` for the selected folder.
++- `nav-return` moves the selection back to a previously selected folder.
++
++## How to get to it (user POV)
++
++- Click a folder button in the left sidebar (`Inbox`, `Sent`, `Drafts`).
++- Press Tab to reach a folder button, then Enter or Space.
++
++## Driving it with drive.py
++
++Preconditions:
++
++- Baseline state after `$D goto /`.
++
++- **Initial state.** Load the app. Run `$D inspect --testid folder-inbox --style background-color --expect-class is-active --expect-attr aria-current=page`. Exit 0, background `rgb(47, 111, 173)`. Run `$D inspect --testid folder-sent --style background-color --expect-no-class is-active --expect-attr aria-current=`. Background `rgba(0, 0, 0, 0)`.
++- **Initial copy.** Run `$D inspect --role heading --name Inbox` and `$D snapshot --path folder-navigation/initial.aria.yml`. The snapshot has `heading "Inbox"` and the paragraph `3 unread in this folder.`
++- **Select Sent.** Click `Sent`. Run `$D click --testid folder-sent`, then `$D inspect --testid folder-sent --style background-color --expect-class is-active --expect-attr aria-current=page` and `$D inspect --testid folder-inbox --expect-no-class is-active --expect-attr aria-current=`. Both exit 0.
++- **Zero-unread copy.** Run `$D snapshot --path folder-navigation/sent.aria.yml`. It shows `heading "Sent"` and `No unread messages.`
++- **Select Drafts.** Run `$D click --testid folder-drafts`, then `$D inspect --testid folder-drafts --expect-class is-active`. The snapshot shows `heading "Drafts"` and `1 unread in this folder.`
++- **Return to Inbox.** Run `$D click --testid folder-inbox`, then `$D inspect --testid folder-inbox --expect-class is-active` and `$D inspect --testid folder-drafts --expect-no-class is-active`. Both exit 0.
++- **Keyboard entry.** Run `$D goto /`, then `$D click --role searchbox --name "Search this folder"` and `$D press --key Shift+Tab`. `$D inspect --testid folder-drafts` reports `"focused": true` (Drafts is the last folder, directly before the search field). Run `$D press --key Enter`. Drafts becomes active.
++- **Proof.** Run `$D screenshot --path folder-navigation/final.png` with a folder other than Inbox selected. The highlighted sidebar row and the heading agree.
++
++## Gotchas
++
++- Folder accessible names include the badge count (`Inbox 3`, `Drafts 1`) and change when counts change. Use the `folder-<id>` test ids.
++- Selecting a folder doesn't clear the search, `Priority only`, `Compact`, or view state. Reload before a clean recipe.
++- `aria-current` is absent, not `false`, on unselected folders. Assert it with `--expect-attr aria-current=`.
+diff --git a/.cursor/skills/verify-harbor-desk/features/search-and-priority.md b/.cursor/skills/verify-harbor-desk/features/search-and-priority.md
+new file mode 100644
+index 0000000..89e191b
+--- /dev/null
++++ b/.cursor/skills/verify-harbor-desk/features/search-and-priority.md
+@@ -0,0 +1,34 @@
++# Search and priority filter
++
++The toolbar's search field shows a focus ring while focused and echoes the query in the panel's description. The `Priority only` button toggles a priority filter, shown by its pressed styling and an extra sentence in the description. No message list exists yet, so the description is the only observable filtering result.
++
++## Sub-features
++
++- `search-focus` shows a blue border and outline while the field is focused and removes them on blur.
++- `search-query` appends `Filtered by “<query>”.` to the description, and removes it when the field is cleared.
++- `priority-toggle` sets the button pressed and highlighted, adds `Priority messages only.`, and reverses all of it on a second click.
++
++## How to get to it (user POV)
++
++- Click the `Search this folder` field (or Tab to it) and type.
++- Click the `Priority only` button (or Tab to it and press Enter or Space).
++
++## Driving it with drive.py
++
++Preconditions:
++
++- Baseline state after `$D goto /`.
++
++- **Focus styling.** Click the field. Run `$D click --role searchbox --name "Search this folder"`, then `$D inspect --role searchbox --name "Search this folder" --style border-color --expect-class is-focused`. `"focused": true`, border `rgb(47, 111, 173)`.
++- **Blur styling.** Click the heading to move focus away. Run `$D click --role heading --name Inbox`, then `$D inspect --role searchbox --name "Search this folder" --expect-no-class is-focused`.
++- **Query.** Run `$D fill --role searchbox --name "Search this folder" --value invoice`, then `$D inspect --testid view-copy --expect-text "Showing a list of messages. Filtered by “invoice”."`.
++- **Clear query.** Run `$D fill --role searchbox --name "Search this folder" --value ""`, then `$D inspect --testid view-copy --expect-text "Showing a list of messages."`.
++- **Priority on.** Run `$D click --role button --name "Priority only"`, then `$D inspect --role button --name "Priority only" --style background-color --expect-class is-active --expect-attr aria-pressed=true`. Background `rgb(47, 111, 173)`. The description ends with `Priority messages only.`
++- **Priority off.** Click again, then `$D inspect --role button --name "Priority only" --expect-no-class is-active --expect-attr aria-pressed=false`.
++- **Proof.** With a query and priority both on, run `$D snapshot --path search-and-priority/final.aria.yml` and `$D screenshot --path search-and-priority/final.png`. The snapshot shows `searchbox "Search this folder": <query>` and `button "Priority only" [pressed]`.
++
++## Gotchas
++
++- The description uses curly quotes (`“invoice”`). Copy them exactly into `--expect-text`.
++- `fill` focuses the field, so check blur styling after moving focus with a real click elsewhere, not after `fill`.
++- Search and priority don't filter any list. No message list exists, so don't claim results were filtered.
+diff --git a/.cursor/skills/verify-harbor-desk/features/sync-indicator.md b/.cursor/skills/verify-harbor-desk/features/sync-indicator.md
+new file mode 100644
+index 0000000..e5c63d0
+--- /dev/null
++++ b/.cursor/skills/verify-harbor-desk/features/sync-indicator.md
+@@ -0,0 +1,29 @@
++# Sync indicator
++
++A small pill at the top-right of the toolbar reports sync status. In the shipped app it always reads `Synced` with green styling, and it is exposed to assistive technology as a status.
++
++## Sub-features
++
++- `sync-online` shows `Synced` on a green pill with the `is-online` class.
++- `sync-position` keeps the pill pinned to the top-right of the toolbar, vertically centered on the toolbar row.
++- `sync-offline` would show `Offline` in grey. It is unreachable from the UI (see Gotchas).
++
++## How to get to it (user POV)
++
++- Look at the right end of the toolbar. It isn't interactive.
++
++## Driving it with drive.py
++
++Preconditions:
++
++- Baseline state after `$D goto /` at the default 1280px-wide viewport.
++
++- **Online state.** Run `$D inspect --role status --style background-color --style color --expect-text Synced --expect-class is-online`. Background `rgb(183, 228, 199)`, color `rgb(12, 74, 45)`.
++- **Position.** Run `$D screenshot --path sync-indicator/toolbar.png`. The pill sits at the right end of the toolbar row, level with the other controls, and nothing overlaps it visually.
++- **Stays put across state changes.** Run `$D click --role button --name Compact` and `$D click --testid folder-sent`, then repeat the online-state inspect. It is unchanged.
++- **Proof.** Run `$D snapshot --path sync-indicator/final.aria.yml`. It contains `status: Synced`.
++
++## Gotchas
++
++- `sync-offline` is verified-unreachable: the app always renders the indicator online, and no user path makes it go offline. The offline styling is covered only by the unit test that re-renders the component with `online={false}`.
++- The pill's invisible hit area reaches well beyond what you can see and blocks clicks on the `View` buttons (see [Display options](./display-options.md)). A screenshot alone won't show this. Check click reachability of nearby controls.
+diff --git a/.cursor/skills/verify-harbor-desk/features/unread-badges.md b/.cursor/skills/verify-harbor-desk/features/unread-badges.md
+new file mode 100644
+index 0000000..81ffdf2
+--- /dev/null
++++ b/.cursor/skills/verify-harbor-desk/features/unread-badges.md
+@@ -0,0 +1,36 @@
++# Unread badges
++
++Each sidebar folder shows a yellow pill with its unread count. Folders with no unread mail show an empty, transparent badge. Counts above nine read `9+`. When new mail raises a count, that badge plays a short pulse animation.
++
++## Sub-features
++
++- `badge-count` shows the count in a highlighted badge (Inbox `3`, Drafts `1` at baseline).
++- `badge-empty` renders folders with zero unread (Sent) as an empty badge with no highlight.
++- `badge-pulse` pulses a badge each time its count rises.
++- `badge-cap` displays counts above 9 as `9+`.
++
++## How to get to it (user POV)
++
++- Look at the sidebar. Badges are always visible.
++- New mail arriving raises the Inbox count. In dev builds the toolbar's dashed `Simulate new message` button stands in for incoming mail.
++
++## Driving it with drive.py
++
++Preconditions:
++
++- Baseline state after `$D goto /` on the Vite dev server (doctor's dev-build check passed).
++
++- **Baseline counts.** Run `$D inspect --testid unread-badge --within folder-inbox --style background-color --expect-text 3 --expect-class has-unread --expect-no-class pulse`. Background `rgb(244, 196, 48)`.
++- **Empty badge.** Run `$D inspect --testid unread-badge --within folder-sent --style background-color --expect-text "" --expect-no-class has-unread`. Background `rgba(0, 0, 0, 0)`.
++- **New mail pulses.** Click `Simulate new message`. Run `$D click --role button --name "Simulate new message"`, then `$D inspect --testid unread-badge --within folder-inbox --style animation-name --expect-text 4 --expect-class has-unread --expect-class pulse`. Animation name `badge-pulse`.
++- **Pulse repeats.** Click it again and inspect again. The text reads `5` and `pulse` is still present. The badge is re-created on each rise, so the animation restarts. Capture `$D screenshot --path unread-badges/pulse.png` right after a click to catch the pulse mid-scale.
++- **Cap.** Click `Simulate new message` until the Inbox count passes 9 (seven clicks from baseline). Run `$D inspect --testid unread-badge --within folder-inbox --expect-text 9+`.
++- **Other folders untouched.** Run `$D inspect --testid unread-badge --within folder-drafts --expect-text 1 --expect-no-class pulse`.
++- **Proof.** Run `$D snapshot --path unread-badges/final.aria.yml`. It shows `button "Inbox 9+"`.
++
++## Gotchas
++
++- `Simulate new message` exists only on the dev server. A preview or production build hides it, and nothing else in the UI raises a count.
++- Only Inbox can be raised from the UI, and counts never go down (reading mail isn't implemented). Drafts and Sent pulses are unreachable from the UI.
++- The pulse is a 600 ms CSS animation, but the `pulse` class stays on afterwards. The class proves the trigger. Only a screenshot taken immediately after the click shows the animation itself.
++- The main panel's `N unread in this folder.` sentence follows the count only while Inbox is selected.
+diff --git a/.cursor/skills/verify-harbor-desk/scripts/cleanup.sh b/.cursor/skills/verify-harbor-desk/scripts/cleanup.sh
+new file mode 100755
+index 0000000..c345b2f
+--- /dev/null
++++ b/.cursor/skills/verify-harbor-desk/scripts/cleanup.sh
+@@ -0,0 +1,28 @@
++#!/usr/bin/env bash
++# Usage: cleanup.sh <run-id>
++# Stops only the process groups this run started, keeps logs as evidence, deletes the run's scratch state.
++source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
++[[ $# -ge 1 && -n "$1" ]] || { echo "usage: $0 <run-id>" >&2; exit 2; }
++run_paths "$1"
++[[ -d "$STATE" ]] || { echo "nothing to clean: $STATE does not exist"; exit 0; }
++
++pgids=()
++for f in "$STATE/vite.pgid" "$STATE/chrome.pgid"; do
++  [[ -s "$f" ]] && pgids+=("$(cat "$f")")
++done
++
++for g in "${pgids[@]}"; do group_alive "$g" && kill -TERM -- "-$g" 2>/dev/null || true; done
++for _ in $(seq 1 50); do
++  alive=0
++  for g in "${pgids[@]}"; do group_alive "$g" && alive=1; done
++  [[ $alive == 0 ]] && break
++  sleep 0.1
++done
++for g in "${pgids[@]}"; do group_alive "$g" && kill -KILL -- "-$g" 2>/dev/null || true; done
++
++mkdir -p "$EVIDENCE/logs"
++cp -f "$STATE"/*.log "$EVIDENCE/logs/" 2>/dev/null || true
++rm -rf "$STATE"
++
++for g in "${pgids[@]}"; do group_alive "$g" && { echo "process group $g still alive" >&2; exit 1; }; done
++echo "cleaned run $1; evidence kept at $EVIDENCE"
+diff --git a/.cursor/skills/verify-harbor-desk/scripts/common.sh b/.cursor/skills/verify-harbor-desk/scripts/common.sh
+new file mode 100644
+index 0000000..3d18b26
+--- /dev/null
++++ b/.cursor/skills/verify-harbor-desk/scripts/common.sh
+@@ -0,0 +1,28 @@
++# Sourced by the other helpers. Resolves paths for one verification run.
++set -euo pipefail
++
++SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
++REPO="$(cd "$SKILL_DIR/../../.." && pwd)"
++VERIFY_ROOT="${VERIFY_HD_ROOT:-/tmp/verify-harbor-desk}"
++
++run_paths() {
++  RUN="$1"
++  STATE="$VERIFY_ROOT/runs/$RUN"
++  EVIDENCE="$VERIFY_ROOT/evidence/$RUN"
++}
++
++load_run() {
++  [[ $# -ge 1 && -n "$1" ]] || { echo "usage: $0 <run-id>" >&2; exit 2; }
++  run_paths "$1"
++  [[ -f "$STATE/env" ]] || { echo "no such run: $STATE/env missing" >&2; exit 2; }
++  # shellcheck disable=SC1091
++  source "$STATE/env"
++}
++
++group_alive() {
++  [[ -n "${1:-}" ]] && kill -0 -- "-$1" 2>/dev/null
++}
++
++free_port() {
++  python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()'
++}
+diff --git a/.cursor/skills/verify-harbor-desk/scripts/doctor.sh b/.cursor/skills/verify-harbor-desk/scripts/doctor.sh
+new file mode 100755
+index 0000000..c000357
+--- /dev/null
++++ b/.cursor/skills/verify-harbor-desk/scripts/doctor.sh
+@@ -0,0 +1,32 @@
++#!/usr/bin/env bash
++# Usage: doctor.sh <run-id>
++# Read-only health check: is this run's instance worth driving? Exits non-zero on the first failed check.
++source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
++load_run "${1:-}"
++
++fail() { echo "FAIL $*" >&2; exit 1; }
++ok() { echo "ok   $*"; }
++
++group_alive "$VITE_PGID" || fail "vite process group $VITE_PGID is not running"
++group_alive "$CHROME_PGID" || fail "chrome process group $CHROME_PGID is not running"
++ok "process groups alive (vite $VITE_PGID, chrome $CHROME_PGID)"
++
++owner_pgid() {
++  local pid
++  pid="$(ss -ltnpH "sport = :$1" 2>/dev/null | grep -o 'pid=[0-9]*' | head -1 | cut -d= -f2)"
++  [[ -n "$pid" ]] && ps -o pgid= -p "$pid" | tr -d ' '
++}
++[[ "$(owner_pgid "$APP_PORT")" == "$VITE_PGID" ]] || fail "port $APP_PORT is not owned by this run's vite"
++[[ "$(owner_pgid "$CDP_PORT")" == "$CHROME_PGID" ]] || fail "port $CDP_PORT is not owned by this run's chrome"
++ok "ports owned by this run (app $APP_PORT, cdp $CDP_PORT)"
++
++vite_pid="$(ss -ltnpH "sport = :$APP_PORT" | grep -o 'pid=[0-9]*' | head -1 | cut -d= -f2)"
++[[ "$(readlink "/proc/$vite_pid/cwd")" == "$REPO" ]] || fail "vite is not serving from $REPO"
++ok "vite serves checkout $REPO at $(git -C "$REPO" rev-parse --short HEAD)$(git -C "$REPO" diff --quiet HEAD -- src index.html || echo ' (src dirty)')"
++
++curl -fsS "$APP_URL" | grep -q '<title>Harbor Desk</title>' || fail "$APP_URL does not serve Harbor Desk"
++curl -fsS -o /dev/null "${APP_URL}@vite/client" || fail "not a Vite dev server (dev-only controls will be missing)"
++ok "Harbor Desk dev build at $APP_URL"
++
++curl -fsS -o /dev/null "http://127.0.0.1:$CDP_PORT/json/version" || fail "CDP endpoint not answering"
++python3 "$SKILL_DIR/scripts/drive.py" "$RUN" doctor || fail "page check failed"
+diff --git a/.cursor/skills/verify-harbor-desk/scripts/drive.py b/.cursor/skills/verify-harbor-desk/scripts/drive.py
+new file mode 100755
+index 0000000..2415c34
+--- /dev/null
++++ b/.cursor/skills/verify-harbor-desk/scripts/drive.py
+@@ -0,0 +1,195 @@
++#!/usr/bin/env python3
++"""Drive the Harbor Desk page held open by a verification run's Chrome.
++
++Usage: drive.py <run-id> <command> [options]
++
++Every command reattaches over CDP to the same tab, so in-memory app state
++persists between commands until `goto` reloads the page.
++"""
++import argparse
++import datetime
++import json
++import os
++import sys
++from pathlib import Path
++
++from playwright.sync_api import Error as PlaywrightError
++from playwright.sync_api import sync_playwright
++
++ROOT = Path(os.environ.get("VERIFY_HD_ROOT", "/tmp/verify-harbor-desk"))
++
++
++def load_env(run):
++    env_file = ROOT / "runs" / run / "env"
++    if not env_file.exists():
++        sys.exit(f"no such run: {env_file} missing")
++    return dict(line.split("=", 1) for line in env_file.read_text().splitlines() if "=" in line)
++
++
++def add_locator_args(p):
++    p.add_argument("--role", help="ARIA role, e.g. button, searchbox, navigation, status, heading")
++    p.add_argument("--name", help="exact accessible name (used with --role)")
++    p.add_argument("--testid", help="data-testid value")
++    p.add_argument("--within", metavar="TESTID", help="scope the lookup inside this data-testid")
++
++
++def locate(page, args):
++    scope = page.get_by_test_id(args.within) if args.within else page
++    if args.testid:
++        return scope.get_by_test_id(args.testid)
++    if args.role:
++        if args.name is None:
++            return scope.get_by_role(args.role)
++        return scope.get_by_role(args.role, name=args.name, exact=True)
++    sys.exit("give --role [--name] or --testid")
++
++
++def evidence_path(env, raw, default):
++    path = Path(raw or default)
++    if not path.is_absolute():
++        path = Path(env["EVIDENCE"]) / path
++    path.parent.mkdir(parents=True, exist_ok=True)
++    return path
++
++
++def describe(loc, styles):
++    count = loc.count()
++    if count != 1:
++        return {"count": count}
++    info = loc.evaluate(
++        """(el, styles) => {
++            const cs = getComputedStyle(el);
++            const attr = (n) => el.getAttribute(n);
++            return {
++              count: 1,
++              tag: el.tagName.toLowerCase(),
++              text: el.textContent,
++              value: el.matches('input, textarea') ? el.value : undefined,
++              class: attr('class'),
++              ariaPressed: attr('aria-pressed'),
++              ariaCurrent: attr('aria-current'),
++              focused: document.activeElement === el,
++              styles: Object.fromEntries(styles.map((s) => [s, cs.getPropertyValue(s)])),
++            };
++        }""",
++        styles,
++    )
++    return {k: v for k, v in info.items() if v is not None}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument("run")
++    sub = parser.add_subparsers(dest="cmd", required=True)
++
++    p = sub.add_parser("goto", help="load the app (fresh in-memory state)")
++    p.add_argument("path", nargs="?", default="/")
++
++    p = sub.add_parser("click", help="click one element like a user")
++    add_locator_args(p)
++
++    p = sub.add_parser("fill", help="type into a field (replaces its value)")
++    add_locator_args(p)
++    p.add_argument("--value", required=True)
++
++    p = sub.add_parser("press", help="press a key on the focused element")
++    p.add_argument("--key", required=True)
++
++    p = sub.add_parser("inspect", help="print state of one element; optional expectations exit 1 on mismatch")
++    add_locator_args(p)
++    p.add_argument("--style", action="append", default=[], help="computed style property to report")
++    p.add_argument("--expect-class", action="append", default=[])
++    p.add_argument("--expect-no-class", action="append", default=[])
++    p.add_argument("--expect-text", help="exact textContent")
++    p.add_argument("--expect-attr", action="append", default=[], metavar="NAME=VALUE",
++                   help="attribute equality; use NAME= to require the attribute be absent")
++
++    p = sub.add_parser("snapshot", help="ARIA snapshot of the page")
++    p.add_argument("--path", help="file (relative paths go under the run's evidence dir)")
++
++    p = sub.add_parser("screenshot", help="PNG of the viewport")
++    p.add_argument("--path", help="file (relative paths go under the run's evidence dir)")
++
++    sub.add_parser("doctor", help="read-only: tab is on the app and the sidebar rendered")
++
++    args = parser.parse_args()
++    env = load_env(args.run)
++    result, code = {}, 0
++
++    with sync_playwright() as pw:
++        browser = pw.chromium.connect_over_cdp(f"http://127.0.0.1:{env['CDP_PORT']}")
++        context = browser.contexts[0]
++        page = context.pages[0] if context.pages else context.new_page()
++
++        if args.cmd == "doctor":
++            if not page.url.startswith(env["APP_URL"]):
++                print(f"FAIL tab is at {page.url}, not {env['APP_URL']} (run: drive.py {args.run} goto /)", file=sys.stderr)
++                return 1
++            if page.get_by_role("navigation", name="Folders").count() != 1:
++                print("FAIL Folders sidebar not rendered", file=sys.stderr)
++                return 1
++            print(f"ok   page renders Harbor Desk at {page.url}")
++            return 0
++
++        if args.cmd in ("goto", "click", "fill"):
++            try:
++                if args.cmd == "goto":
++                    page.goto(env["APP_URL"].rstrip("/") + args.path, wait_until="load")
++                    page.get_by_role("navigation", name="Folders").wait_for(timeout=10000)
++                    result = {"url": page.url, "title": page.title()}
++                elif args.cmd == "click":
++                    loc = locate(page, args)
++                    loc.click(timeout=5000)
++                    result = {"clicked": describe(loc, [])}
++                else:
++                    loc = locate(page, args)
++                    loc.fill(args.value, timeout=5000)
++                    result = {"filled": describe(loc, [])}
++            except PlaywrightError as err:
++                lines = str(err).splitlines()
++                blockers = sorted({line.strip() for line in lines if "intercepts pointer events" in line})
++                result = {"error": lines[0], "blockers": blockers}
++                code = 1
++        elif args.cmd == "press":
++            page.keyboard.press(args.key)
++            result = {"pressed": args.key}
++        elif args.cmd == "inspect":
++            info = describe(locate(page, args), args.style)
++            failures = []
++            if info["count"] != 1:
++                failures.append(f"expected exactly 1 match, got {info['count']}")
++            else:
++                classes = (info.get("class") or "").split()
++                failures += [f"missing class {c}" for c in args.expect_class if c not in classes]
++                failures += [f"unexpected class {c}" for c in args.expect_no_class if c in classes]
++                if args.expect_text is not None and info.get("text") != args.expect_text:
++                    failures.append(f"text {info.get('text')!r} != {args.expect_text!r}")
++                for pair in args.expect_attr:
++                    name, want = pair.split("=", 1)
++                    got = locate(page, args).get_attribute(name)
++                    if (got or "") != want:
++                        failures.append(f"attr {name}={got!r}, wanted {want!r}")
++            result = {"element": info, "failures": failures}
++            code = 1 if failures else 0
++        elif args.cmd == "snapshot":
++            text = page.locator("body").aria_snapshot()
++            out = evidence_path(env, args.path, "snapshot.aria.yml")
++            out.write_text(text + "\n")
++            result = {"path": str(out), "snapshot": text}
++        elif args.cmd == "screenshot":
++            out = evidence_path(env, args.path, "screenshot.png")
++            page.screenshot(path=str(out))
++            result = {"path": str(out)}
++
++    print(json.dumps(result, indent=2, ensure_ascii=False))
++    log = Path(env["EVIDENCE"]) / "actions.jsonl"
++    log.parent.mkdir(parents=True, exist_ok=True)
++    with log.open("a") as fh:
++        entry = {"at": datetime.datetime.now().isoformat(timespec="seconds"), "argv": sys.argv[2:], "exit": code}
++        entry.update({k: v for k, v in result.items() if k != "snapshot"})
++        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
++    return code
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/.cursor/skills/verify-harbor-desk/scripts/launch.sh b/.cursor/skills/verify-harbor-desk/scripts/launch.sh
+new file mode 100755
+index 0000000..b967e0f
+--- /dev/null
++++ b/.cursor/skills/verify-harbor-desk/scripts/launch.sh
+@@ -0,0 +1,66 @@
++#!/usr/bin/env bash
++# Usage: launch.sh [run-id]
++# Starts a Vite dev server and a headless Chrome (CDP) owned by this run, then waits until the app renders.
++source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
++
++run_paths "${1:-hd-$(date +%Y%m%d-%H%M%S)-$$}"
++[[ ! -e "$STATE" ]] || { echo "run $RUN already exists at $STATE; pick another id or clean it up" >&2; exit 2; }
++mkdir -p "$STATE" "$EVIDENCE"
++
++CHROME="${CHROME:-$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)}"
++[[ -n "$CHROME" ]] || { echo "no Chrome/Chromium found; set CHROME=/path/to/chrome" >&2; exit 1; }
++python3 -c 'import playwright' 2>/dev/null || { echo "python playwright missing: pip install playwright (no browser download needed)" >&2; exit 1; }
++
++cd "$REPO"
++[[ -d node_modules ]] || npm ci
++
++APP_PORT="${APP_PORT:-$(free_port)}"
++CDP_PORT="${CDP_PORT:-$(free_port)}"
++APP_URL="http://127.0.0.1:$APP_PORT/"
++
++setsid bash -c 'echo $$ > "$0/vite.pgid"; exec npm run dev -- --host 127.0.0.1 --port "$1" --strictPort' \
++  "$STATE" "$APP_PORT" > "$STATE/vite.log" 2>&1 < /dev/null &
++
++SANDBOX_FLAG=""
++[[ "$(id -u)" != 0 ]] || SANDBOX_FLAG="--no-sandbox"
++setsid bash -c 'echo $$ > "$0/chrome.pgid"; exec "$@"' "$STATE" \
++  "$CHROME" --headless=new --remote-debugging-address=127.0.0.1 --remote-debugging-port="$CDP_PORT" \
++  --user-data-dir="$STATE/chrome-profile" --window-size=1280,800 --no-first-run --no-default-browser-check \
++  --enable-logging=stderr --v=0 $SANDBOX_FLAG about:blank > "$STATE/chrome.log" 2>&1 < /dev/null &
++
++for _ in $(seq 1 50); do [[ -s "$STATE/vite.pgid" && -s "$STATE/chrome.pgid" ]] && break; sleep 0.1; done
++
++cat > "$STATE/env" <<EOF
++RUN=$RUN
++REPO=$REPO
++STATE=$STATE
++EVIDENCE=$EVIDENCE
++APP_PORT=$APP_PORT
++CDP_PORT=$CDP_PORT
++APP_URL=$APP_URL
++VITE_PGID=$(cat "$STATE/vite.pgid")
++CHROME_PGID=$(cat "$STATE/chrome.pgid")
++EOF
++
++wait_for() {
++  local what="$1" cmd="$2"
++  for _ in $(seq 1 150); do
++    if eval "$cmd" > /dev/null 2>&1; then return 0; fi
++    sleep 0.2
++  done
++  echo "timed out waiting for $what; see $STATE/*.log, then run cleanup.sh $RUN" >&2
++  exit 1
++}
++
++wait_for "vite 'Local:' log line" "grep -q 'Local:.*$APP_PORT' '$STATE/vite.log'"
++wait_for "app HTML" "curl -fsS '$APP_URL' | grep -q '<title>Harbor Desk</title>'"
++wait_for "Chrome CDP" "curl -fsS 'http://127.0.0.1:$CDP_PORT/json/version'"
++
++python3 "$SKILL_DIR/scripts/drive.py" "$RUN" goto / > /dev/null
++python3 "$SKILL_DIR/scripts/drive.py" "$RUN" inspect --role navigation --name Folders > /dev/null \
++  || { echo "app did not render the Folders sidebar" >&2; exit 1; }
++
++echo "RUN=$RUN"
++echo "APP_URL=$APP_URL"
++echo "EVIDENCE=$EVIDENCE"
++echo "READY"

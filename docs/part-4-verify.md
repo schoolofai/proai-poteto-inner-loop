@@ -1,6 +1,6 @@
 # Part 4: Your AI agent says "done". Make it prove it with a screenshot
 
-Companion notes for Part 4 of the ProAI Clips series *Apply Viral Poteto AIE Talk Patterns One Skill at a Time*: install steps, every prompt, the four transcripts, the evidence the agent captured, and source links. (This doc lives on the `part-4` branch.)
+Companion notes for Part 4 of the ProAI Clips series *Apply Viral Poteto AIE Talk Patterns One Skill at a Time*: install steps, every prompt, the four transcripts, the evidence the agent captured, and source links. Watch the video: [Part 4 on YouTube](https://youtu.be/R7S2o2CEQiM).
 
 **pstack version used in the video:** 0.15.48, as published on [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) (snapshot `ca782ed8b3c2c521cead8e1720d55c3a5dbf2347`). Demos run in **Cursor** (Cursor CLI, `agent -p`, Claude Opus 5.5 High). See [`.agents/UPSTREAM.md`](../.agents/UPSTREAM.md).
 

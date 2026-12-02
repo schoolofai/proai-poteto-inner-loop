@@ -1,6 +1,6 @@
 # Part 5: Give your AI agent a delusional goal, then make it prove it
 
-Companion notes for Part 5 of the ProAI Clips series *Apply Viral Poteto AIE Talk Patterns One Skill at a Time*: install steps, every prompt, both transcripts, both reports, the independent benchmark and its raw output, and source links. Video link coming soon.
+Companion notes for Part 5 of the ProAI Clips series *Apply Viral Poteto AIE Talk Patterns One Skill at a Time*: install steps, every prompt, both transcripts, both reports, the independent benchmark and its raw output, and source links. Watch the video: [Part 5 on YouTube](https://youtu.be/N3_w1bpJeHU).
 
 **pstack version used in the video:** 0.15.48, as published on [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) (snapshot `ca782ed8b3c2c521cead8e1720d55c3a5dbf2347`). See [`.agents/UPSTREAM.md`](../.agents/UPSTREAM.md). This part adds the `benchmark-checklist` skill to the pinned copy.
 

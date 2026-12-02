@@ -26,6 +26,7 @@ Whole official skill folders:
 - `correct` (Part 2)
 - `no-comments` (Part 3), plus the two skills it calls: `why` and `architect`
 - `create-verification-skill` (Part 4, with its `references/feature-map-example/`) and its companion `maintain-verification-skill`
+- `benchmark-checklist` (Part 5), the skill `principle-explain-the-number` hands performance numbers to
 - every official `principle-*` skill, because `poteto-mode` tells the agent to read each principle leaf it applies
 
 And one subagent:

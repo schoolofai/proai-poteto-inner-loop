@@ -1,0 +1,207 @@
+[
+ {
+  "name": "keydown",
+  "duration": 16,
+  "processing": 0.29999999701976776
+ },
+ {
+  "name": "keypress",
+  "duration": 16,
+  "processing": 4.100000001490116
+ },
+ {
+  "name": "input",
+  "duration": 16,
+  "processing": 2.2000000029802322
+ },
+ {
+  "name": "keydown",
+  "duration": 16,
+  "processing": 0.10000000149011612
+ },
+ {
+  "name": "keypress",
+  "duration": 16,
+  "processing": 2.5
+ },
+ {
+  "name": "input",
+  "duration": 16,
+  "processing": 1.6000000014901161
+ },
+ {
+  "name": "keydown",
+  "duration": 16,
+  "processing": 0.10000000149011612
+ },
+ {
+  "name": "keypress",
+  "duration": 16,
+  "processing": 2.100000001490116
+ },
+ {
+  "name": "input",
+  "duration": 16,
+  "processing": 0.8999999985098839
+ },
+ {
+  "name": "keydown",
+  "duration": 16,
+  "processing": 0.20000000298023224
+ },
+ {
+  "name": "keypress",
+  "duration": 16,
+  "processing": 1.7999999970197678
+ },
+ {
+  "name": "input",
+  "duration": 16,
+  "processing": 1.1999999955296516
+ },
+ {
+  "name": "keydown",
+  "duration": 16,
+  "processing": 0.10000000149011612
+ },
+ {
+  "name": "keypress",
+  "duration": 16,
+  "processing": 1.7999999970197678
+ },
+ {
+  "name": "input",
+  "duration": 16,
+  "processing": 1
+ },
+ {
+  "name": "keydown",
+  "duration": 16,
+  "processing": 0.10000000149011612
+ },
+ {
+  "name": "keypress",
+  "duration": 16,
+  "processing": 1.8999999985098839
+ },
+ {
+  "name": "input",
+  "duration": 16,
+  "processing": 1
+ },
+ {
+  "name": "keydown",
+  "duration": 16,
+  "processing": 0.10000000149011612
+ },
+ {
+  "name": "keypress",
+  "duration": 16,
+  "processing": 2
+ },
+ {
+  "name": "input",
+  "duration": 16,
+  "processing": 1.1000000014901161
+ },
+ {
+  "name": "keydown",
+  "duration": 24,
+  "processing": 2.2000000029802322
+ },
+ {
+  "name": "input",
+  "duration": 24,
+  "processing": 0.9000000059604645
+ },
+ {
+  "name": "keyup",
+  "duration": 24,
+  "processing": 0.10000000149011612
+ },
+ {
+  "name": "keydown",
+  "duration": 16,
+  "processing": 0.10000000149011612
+ },
+ {
+  "name": "keypress",
+  "duration": 16,
+  "processing": 1.7999999970197678
+ },
+ {
+  "name": "input",
+  "duration": 16,
+  "processing": 0.8999999985098839
+ },
+ {
+  "name": "keydown",
+  "duration": 16,
+  "processing": 0.10000000149011612
+ },
+ {
+  "name": "keypress",
+  "duration": 16,
+  "processing": 1.8999999985098839
+ },
+ {
+  "name": "input",
+  "duration": 16,
+  "processing": 0.7000000029802322
+ },
+ {
+  "name": "keydown",
+  "duration": 16,
+  "processing": 0
+ },
+ {
+  "name": "keypress",
+  "duration": 16,
+  "processing": 1.1999999955296516
+ },
+ {
+  "name": "input",
+  "duration": 16,
+  "processing": 0.5
+ },
+ {
+  "name": "keydown",
+  "duration": 16,
+  "processing": 0
+ },
+ {
+  "name": "keypress",
+  "duration": 16,
+  "processing": 1.7000000029802322
+ },
+ {
+  "name": "input",
+  "duration": 16,
+  "processing": 0.8999999985098839
+ },
+ {
+  "name": "keydown",
+  "duration": 16,
+  "processing": 0.10000000149011612
+ },
+ {
+  "name": "keypress",
+  "duration": 16,
+  "processing": 1.2999999970197678
+ },
+ {
+  "name": "keydown",
+  "duration": 16,
+  "processing": 0.10000000149011612
+ },
+ {
+  "name": "keypress",
+  "duration": 16,
+  "processing": 1.3999999985098839
+ },
+ {
+  "name": "input",
+  "duration": 16,
+  "processing": 0.5999999940395355
+ }
+]

@@ -1,6 +1,6 @@
 # Part 6: Find the bug your tests can't, with a state chart (`/statechart`)
 
-Companion notes for Part 6 of the ProAI Clips series *Apply Viral Poteto AIE Talk Patterns One Skill at a Time*: install steps, every prompt, the TLA+ spec the agent wrote, both charts, the reports, the replay test, the fix, and source links. Watch the video: video link coming soon.
+Companion notes for Part 6 of the ProAI Clips series *Apply Viral Poteto AIE Talk Patterns One Skill at a Time*: install steps, every prompt, the TLA+ spec the agent wrote, both charts, the reports, the replay test, the fix, and source links. Watch the video: [Part 6 on YouTube](https://youtu.be/t3AWiiOUP58).
 
 **pstack version used in the video:** 0.15.48, as published on [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) (snapshot `ca782ed8b3c2c521cead8e1720d55c3a5dbf2347`). The demos run in **Cursor**. See [`.agents/UPSTREAM.md`](../.agents/UPSTREAM.md).
 

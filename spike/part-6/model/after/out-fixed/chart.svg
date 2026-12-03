@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-state" viewBox="0 0 1069 816" width="1069" height="816" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_tw:var(--pele-title-weight,bold);--_fm:var(--pele-font-mono,monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="state"><style>
+.pele {
+  --pele-bg: #ffffff;
+  --pele-fg: #1c1c1c;
+  --pele-muted: #656565;
+  --pele-line: #808080;
+  --pele-surface: #fcfcfc;
+  --pele-surface-alt: #f1f1f1;
+  --pele-border: #c9c9c9;
+}
+.pele .blue rect { fill: #c3e0ff; }
+.pele .orange rect { fill: #f0d3bf; }
+.pele .purple rect { fill: #e3d5ff; }
+.pele .yellow rect { fill: #f0dcbf; }
+.pele .teal rect { fill: #bfe3df; }
+.pele .tan rect { fill: #e5d9ce; }
+.pele .pink rect { fill: #ffcbe6; }
+.pele .breaks rect {
+  fill: #ffecee !important;
+  stroke: #e72e3b !important;
+  stroke-width: 2.5px !important;
+}
+.pele .breaks text {
+  fill: #cd2834 !important;
+}
+.pele .mayBreak rect {
+  fill: #fff3e6 !important;
+  stroke: #e8730c !important;
+  stroke-width: 2.5px !important;
+}
+.pele .mayBreak text {
+  fill: #b85a06 !important;
+}
+.pele .bugPath rect {
+  stroke: #1680f3 !important;
+  stroke-width: 2.5px !important;
+}
+.pele .repeats rect {
+  stroke: #9b35d6 !important;
+  stroke-width: 2.5px !important;
+  stroke-dasharray: 6 3;
+}
+
+  .pele {
+    --pele-bg: #1f1f1f;
+    --pele-fg: #f5f5f5;
+    --pele-muted: #acacac;
+    --pele-line: #939393;
+    --pele-surface: #121212;
+    --pele-surface-alt: #2c2c2c;
+    --pele-border: #4e4e4e;
+  }
+  .pele .blue rect { fill: #1b3857; }
+  .pele .orange rect { fill: #573117; }
+  .pele .purple rect { fill: #3c2e57; }
+  .pele .yellow rect { fill: #573d17; }
+  .pele .teal rect { fill: #174641; }
+  .pele .tan rect { fill: #3d3127; }
+  .pele .pink rect { fill: #57233e; }
+  .pele .breaks rect {
+    fill: #2e2021 !important;
+    stroke: #cf2b35 !important;
+  }
+  .pele .breaks text {
+    fill: #ff6463 !important;
+  }
+  .pele .mayBreak rect {
+    fill: #2e2619 !important;
+    stroke: #d0700f !important;
+  }
+  .pele .mayBreak text {
+    fill: #ffa257 !important;
+  }
+  .pele .bugPath rect {
+    stroke: #116dd2 !important;
+  }
+  .pele .repeats rect {
+    stroke: #9a3fcf !important;
+  }
+
+.pele{--pele-font-family:'Inter Tight',sans-serif;}
+</style><text class="pele-title" font-weight="var(--_tw)" text-anchor="middle" xml:space="preserve"><tspan x="534.5" y="25.6">Sync now button and sync badge</tspan></text><g transform="translate(0,36)"><g class="pele-clusters"><g class="pele-cluster pele-state-composite" data-id="legend"><rect x="549.08" y="8" width="448.06" height="112" rx="10" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)"/><path d="M549.08,44H997.14" fill="none" stroke="var(--_b)"/><text class="pele-cluster-label" x="773.11" y="31.6" text-anchor="middle">Legend</text></g></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge pele-transition" data-id="edge0"><path d="M502.08,120L502.08,157"/><path class="pele-marker" d="M502.08,164L498.72,156L505.44,156Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge1"><path d="M502.08,208L502.08,270"/><path class="pele-marker" d="M502.08,277L498.72,269L505.44,269Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge2"><path d="M460.96,321L460.96,333.25C460.96,343.02 413.39,349 335.77,349C258.15,349 210.57,364.2 210.57,389L210.57,444"/><path class="pele-marker" d="M210.57,451L207.21,443L213.93,443Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge3"><path d="M444.96,321L444.96,334C444.96,366.5 77.02,366.5 77.02,399L77.02,644C77.02,679.5 136.17,679.5 136.17,715L136.17,721"/><path class="pele-marker" d="M136.17,728L132.81,720L139.53,720Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge4"><path d="M535.2,321L535.2,334C535.2,392.5 897.36,392.5 897.36,451L897.36,721"/><path class="pele-marker" d="M897.36,728L894,720L900.72,720Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge5"><path d="M273.62,513L273.62,575"/><path class="pele-marker" d="M273.62,582L270.26,574L276.98,574Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge6"><path d="M337.19,513C337.19,517.63 761.78,526.88 761.78,531.5L761.78,575"/><path class="pele-marker" d="M761.78,582L758.42,574L765.14,574Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge7"><path d="M337.19,451L337.19,441.38C337.19,435.19 400.4,435.19 400.4,429L400.4,389C400.4,371.64 414.95,361 438.68,361C462.41,361 476.96,350.74 476.96,334L476.96,328"/><path class="pele-marker" d="M476.96,321L480.32,329L473.6,329Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge8"><path d="M238.47,728L238.47,715C238.47,707.64 513.6,699.86 513.6,692.5L513.6,328"/><path class="pele-marker" d="M513.6,321L516.96,329L510.24,329Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge9"><path d="M913.36,728L913.36,715C913.36,679.5 991.5,679.5 991.5,644L991.5,451C991.5,392.5 551.2,392.5 551.2,334L551.2,328"/><path class="pele-marker" d="M551.2,321L554.56,329L547.84,329Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge10"><path d="M273.62,644L273.62,702.5C273.62,709.44 222.47,709.44 222.47,716.38L222.47,721"/><path class="pele-marker" d="M222.47,728L219.11,720L225.83,720Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge11"><path d="M761.78,644L761.78,702.5C761.78,709.44 836.95,709.44 836.95,716.38L836.95,721"/><path class="pele-marker" d="M836.95,728L833.59,720L840.31,720Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="edge1"><rect x="435.44" y="228.5" width="133.27" height="21" rx="3" fill="var(--_bg)"/><text x="502.08" y="243.9" text-anchor="middle">you press Sync now</text></g><g class="pele-edge-label" data-id="edge2"><rect x="143.94" y="398.5" width="133.27" height="21" rx="3" fill="var(--_bg)"/><text x="210.57" y="413.9" text-anchor="middle">you press Sync now</text></g><g class="pele-edge-label" data-id="edge3"><rect x="10" y="471.5" width="134.04" height="21" rx="3" fill="var(--_bg)"/><text x="77.02" y="486.9" text-anchor="middle">your latest sync fails</text></g><g class="pele-edge-label" data-id="edge4"><rect x="813.21" y="471.5" width="168.29" height="21" rx="3" fill="var(--_bg)"/><text x="897.36" y="486.9" text-anchor="middle">your latest sync succeeds</text></g><g class="pele-edge-label" data-id="edge5"><rect x="206.6" y="533.5" width="134.04" height="21" rx="3" fill="var(--_bg)"/><text x="273.62" y="548.9" text-anchor="middle">your latest sync fails</text></g><g class="pele-edge-label" data-id="edge6"><rect x="677.64" y="533.5" width="168.29" height="21" rx="3" fill="var(--_bg)"/><text x="761.78" y="548.9" text-anchor="middle">your latest sync succeeds</text></g><g class="pele-edge-label" data-id="edge7"><rect x="297.21" y="391" width="206.39" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="400.4" y="404.9">an earlier sync fails or an earlier</tspan><tspan x="400.4" y="422.9">sync succeeds</tspan></text></g><g class="pele-edge-label" data-id="edge8"><rect x="446.97" y="602.5" width="133.27" height="21" rx="3" fill="var(--_bg)"/><text x="513.6" y="617.9" text-anchor="middle">you press Sync now</text></g><g class="pele-edge-label" data-id="edge9"><rect x="924.86" y="602.5" width="133.27" height="21" rx="3" fill="var(--_bg)"/><text x="991.5" y="617.9" text-anchor="middle">you press Sync now</text></g><g class="pele-edge-label" data-id="edge10"><rect x="170.42" y="664.5" width="206.39" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="273.62" y="678.4">an earlier sync fails or an earlier</tspan><tspan x="273.62" y="696.4">sync succeeds</tspan></text></g><g class="pele-edge-label" data-id="edge11"><rect x="658.58" y="664.5" width="206.39" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="761.78" y="678.4">an earlier sync fails or an earlier</tspan><tspan x="761.78" y="696.4">sync succeeds</tspan></text></g></g><g class="pele-nodes"><g class="pele-node pele-state tan" data-id="s0" transform="translate(502.08,186)"><rect x="-112.94" y="-22" width="225.87" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Badge says Not synced yet</text></g><g class="pele-node pele-state blue" data-id="s1" transform="translate(502.08,299)"><rect x="-93.12" y="-22" width="186.24" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Badge says Syncing…</text></g><g class="pele-node pele-state blue" data-id="s2" transform="translate(281.62,482)"><rect x="-107.58" y="-31" width="215.15" height="62" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Badge says Syncing…, an</tspan><tspan x="0" y="16.1">earlier sync is still running</tspan></text></g><g class="pele-node pele-state orange" data-id="s3" transform="translate(183.32,750)"><rect x="-99.15" y="-22" width="198.3" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Badge says Sync failed</text></g><g class="pele-node pele-state teal" data-id="s4" transform="translate(871.65,750)"><rect x="-86.7" y="-22" width="173.41" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Badge says Synced</text></g><g class="pele-node pele-state orange" data-id="s5" transform="translate(273.62,613)"><rect x="-112.5" y="-31" width="224.99" height="62" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Badge says Sync failed, an</tspan><tspan x="0" y="16.1">earlier sync is still running</tspan></text></g><g class="pele-node pele-state teal" data-id="s6" transform="translate(761.78,613)"><rect x="-107.58" y="-31" width="215.15" height="62" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Badge says Synced, an</tspan><tspan x="0" y="16.1">earlier sync is still running</tspan></text></g><g class="pele-node pele-state-start" data-id="root_start" transform="translate(502.08,113)"><circle r="7" fill="var(--_l)"/></g><g class="pele-node pele-state tan" data-id="lg0" transform="translate(593.53,82)"><rect x="-28.45" y="-22" width="56.9" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">idle</text></g><g class="pele-node pele-state blue" data-id="lg1" transform="translate(705.09,82)"><rect x="-43.12" y="-22" width="86.24" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">syncing</text></g><g class="pele-node pele-state teal" data-id="lg2" transform="translate(829.56,82)"><rect x="-41.34" y="-22" width="82.69" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">synced</text></g><g class="pele-node pele-state orange" data-id="lg3" transform="translate(946.02,82)"><rect x="-35.12" y="-22" width="70.24" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">failed</text></g></g></g></svg>

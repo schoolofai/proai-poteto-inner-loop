@@ -1,0 +1,92 @@
+[
+ {
+  "t": 1.53,
+  "event": "start",
+  "badge": "Not synced yet"
+ },
+ {
+  "t": 1.88,
+  "event": "click 1 (slow attempt)",
+  "badge": "Syncing\u2026"
+ },
+ {
+  "t": 3.11,
+  "event": "click 2 (fast attempt)",
+  "badge": "Syncing\u2026"
+ },
+ {
+  "t": 3.36,
+  "event": "tick",
+  "badge": "Syncing\u2026"
+ },
+ {
+  "t": 3.62,
+  "event": "tick",
+  "badge": "Syncing\u2026"
+ },
+ {
+  "t": 3.87,
+  "event": "tick",
+  "badge": "Synced"
+ },
+ {
+  "t": 4.13,
+  "event": "tick",
+  "badge": "Synced"
+ },
+ {
+  "t": 4.38,
+  "event": "tick",
+  "badge": "Synced"
+ },
+ {
+  "t": 4.63,
+  "event": "tick",
+  "badge": "Synced"
+ },
+ {
+  "t": 4.89,
+  "event": "tick",
+  "badge": "Synced"
+ },
+ {
+  "t": 5.15,
+  "event": "tick",
+  "badge": "Synced"
+ },
+ {
+  "t": 5.4,
+  "event": "tick",
+  "badge": "Synced"
+ },
+ {
+  "t": 5.66,
+  "event": "tick",
+  "badge": "Synced"
+ },
+ {
+  "t": 5.91,
+  "event": "tick",
+  "badge": "Synced"
+ },
+ {
+  "t": 6.17,
+  "event": "tick",
+  "badge": "Synced"
+ },
+ {
+  "t": 6.43,
+  "event": "tick",
+  "badge": "Synced"
+ },
+ {
+  "t": 6.68,
+  "event": "tick",
+  "badge": "Synced"
+ },
+ {
+  "t": 11.69,
+  "event": "end",
+  "badge": "Synced"
+ }
+]

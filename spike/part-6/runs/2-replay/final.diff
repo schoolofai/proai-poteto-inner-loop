@@ -1,0 +1,45 @@
+diff --git a/src/SyncIndicator.test.tsx b/src/SyncIndicator.test.tsx
+index 6e612cd..7f62d41 100644
+--- a/src/SyncIndicator.test.tsx
++++ b/src/SyncIndicator.test.tsx
+@@ -1,8 +1,8 @@
+ import '@testing-library/jest-dom/vitest'
+ import { afterEach, expect, test } from 'vitest'
+-import { cleanup, fireEvent, render } from '@testing-library/react'
++import { act, cleanup, fireEvent, render } from '@testing-library/react'
+ import { SyncIndicator } from './SyncIndicator'
+-import { fakeTransport } from './sync'
++import { fakeTransport, type SyncTransport } from './sync'
+ 
+ afterEach(cleanup)
+ 
+@@ -39,3 +39,29 @@ test('you can try again after a failed sync', async () => {
+   expect(getByRole('status')).toHaveTextContent('Syncing…')
+   expect(await findByText('Synced')).toHaveClass('is-synced')
+ })
++
++function heldTransport() {
++  const syncs: { resolve: () => void; reject: (error: Error) => void }[] = []
++  const transport: SyncTransport = () =>
++    new Promise<void>((resolve, reject) => {
++      syncs.push({ resolve, reject })
++    })
++  return { transport, syncs }
++}
++
++test('an earlier sync that finishes first does not replace your latest sync on the badge', async () => {
++  const { transport, syncs } = heldTransport()
++  const { getByRole } = render(<SyncIndicator transport={transport} />)
++  const button = getByRole('button', { name: 'Sync now' })
++  expect(getByRole('status')).toHaveTextContent('Not synced yet')
++
++  fireEvent.click(button)
++  expect(getByRole('status')).toHaveTextContent('Syncing…')
++
++  fireEvent.click(button)
++  expect(getByRole('status')).toHaveTextContent('Syncing…')
++
++  await act(async () => syncs[0].resolve())
++  expect(getByRole('status')).toHaveTextContent('Syncing…')
++  expect(getByRole('status')).toHaveClass('is-syncing')
++})

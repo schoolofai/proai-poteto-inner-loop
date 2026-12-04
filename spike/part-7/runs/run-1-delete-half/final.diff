@@ -1,0 +1,200 @@
+diff --git a/src/Tooltip.tsx b/src/Tooltip.tsx
+deleted file mode 100644
+index 966f067..0000000
+--- a/src/Tooltip.tsx
++++ /dev/null
+@@ -1,30 +0,0 @@
+-import { useState, type ReactNode } from 'react'
+-
+-type Placement = 'top' | 'bottom'
+-
+-type Props = {
+-  label: string
+-  placement?: Placement
+-  children: ReactNode
+-}
+-
+-export function Tooltip({ label, placement = 'top', children }: Props) {
+-  const [open, setOpen] = useState(false)
+-
+-  return (
+-    <span
+-      className="tooltip-anchor"
+-      onMouseEnter={() => setOpen(true)}
+-      onMouseLeave={() => setOpen(false)}
+-      onFocus={() => setOpen(true)}
+-      onBlur={() => setOpen(false)}
+-    >
+-      {children}
+-      {open && (
+-        <span role="tooltip" className={`tooltip tooltip-${placement}`}>
+-          {label}
+-        </span>
+-      )}
+-    </span>
+-  )
+-}
+diff --git a/src/folders.ts b/src/folders.ts
+index 859eafe..3ba1077 100644
+--- a/src/folders.ts
++++ b/src/folders.ts
+@@ -19,9 +19,3 @@ export function folderLabel(id: FolderId): string {
+   }
+   return found.label
+ }
+-
+-export const FOLDER_ORDER: FolderId[] = ['inbox', 'drafts', 'sent']
+-
+-export function sortFolders(folders: Folder[]): Folder[] {
+-  return [...folders].sort((a, b) => FOLDER_ORDER.indexOf(a.id) - FOLDER_ORDER.indexOf(b.id))
+-}
+diff --git a/src/legacy/formatDate.ts b/src/legacy/formatDate.ts
+deleted file mode 100644
+index 0cc05c4..0000000
+--- a/src/legacy/formatDate.ts
++++ /dev/null
+@@ -1,29 +0,0 @@
+-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+-
+-export function formatDate(date: Date, now: Date = new Date()): string {
+-  const sameDay =
+-    date.getFullYear() === now.getFullYear() &&
+-    date.getMonth() === now.getMonth() &&
+-    date.getDate() === now.getDate()
+-  if (sameDay) {
+-    const hours = String(date.getHours()).padStart(2, '0')
+-    const minutes = String(date.getMinutes()).padStart(2, '0')
+-    return `${hours}:${minutes}`
+-  }
+-  if (date.getFullYear() === now.getFullYear()) {
+-    return `${date.getDate()} ${MONTHS[date.getMonth()]}`
+-  }
+-  return `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`
+-}
+-
+-export function formatRelative(date: Date, now: Date = new Date()): string {
+-  const seconds = Math.round((now.getTime() - date.getTime()) / 1000)
+-  if (seconds < 60) return 'just now'
+-  const minutes = Math.round(seconds / 60)
+-  if (minutes < 60) return `${minutes}m ago`
+-  const hours = Math.round(minutes / 60)
+-  if (hours < 24) return `${hours}h ago`
+-  const days = Math.round(hours / 24)
+-  if (days < 7) return `${days}d ago`
+-  return formatDate(date, now)
+-}
+diff --git a/src/legacy/throttle.ts b/src/legacy/throttle.ts
+deleted file mode 100644
+index f3f4097..0000000
+--- a/src/legacy/throttle.ts
++++ /dev/null
+@@ -1,35 +0,0 @@
+-export function throttle<Args extends unknown[]>(fn: (...args: Args) => void, waitMs: number) {
+-  let last = 0
+-  let timer: ReturnType<typeof setTimeout> | undefined
+-  let pending: Args | undefined
+-
+-  return (...args: Args) => {
+-    const now = Date.now()
+-    const remaining = waitMs - (now - last)
+-    pending = args
+-    if (remaining <= 0) {
+-      if (timer) {
+-        clearTimeout(timer)
+-        timer = undefined
+-      }
+-      last = now
+-      fn(...args)
+-      pending = undefined
+-    } else if (!timer) {
+-      timer = setTimeout(() => {
+-        last = Date.now()
+-        timer = undefined
+-        if (pending) fn(...pending)
+-        pending = undefined
+-      }, remaining)
+-    }
+-  }
+-}
+-
+-export function debounce<Args extends unknown[]>(fn: (...args: Args) => void, waitMs: number) {
+-  let timer: ReturnType<typeof setTimeout> | undefined
+-  return (...args: Args) => {
+-    if (timer) clearTimeout(timer)
+-    timer = setTimeout(() => fn(...args), waitMs)
+-  }
+-}
+diff --git a/src/styles.css b/src/styles.css
+index 5c47f1a..6aa188c 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -55,21 +55,6 @@ body { margin: 0; }
+   color: white;
+ }
+ 
+-.badge--warning {
+-  background: #f4c430;
+-  color: #10233a;
+-}
+-
+-.badge--success {
+-  background: #2f9e44;
+-  color: white;
+-}
+-
+-.badge--muted {
+-  background: #d8dee6;
+-  color: #3d5166;
+-}
+-
+ .panel {
+   padding: 24px 32px 32px;
+ }
+@@ -163,47 +148,3 @@ body { margin: 0; }
+   color: #2f6fad;
+   cursor: pointer;
+ }
+-
+-.tooltip-anchor {
+-  position: relative;
+-  display: inline-flex;
+-}
+-
+-.tooltip {
+-  position: absolute;
+-  left: 50%;
+-  transform: translateX(-50%);
+-  padding: 4px 8px;
+-  border-radius: 6px;
+-  font-size: 0.75rem;
+-  white-space: nowrap;
+-  color: white;
+-  background: #10233a;
+-  pointer-events: none;
+-}
+-
+-.tooltip-top { bottom: calc(100% + 6px); }
+-.tooltip-bottom { top: calc(100% + 6px); }
+-
+-.legacy-banner {
+-  margin: 0 0 16px;
+-  padding: 10px 14px;
+-  border-radius: 8px;
+-  color: #6b4e00;
+-  background: #fff4cc;
+-}
+-
+-.legacy-banner a {
+-  color: inherit;
+-  font-weight: 600;
+-}
+-
+-.legacy-table {
+-  width: 100%;
+-  border-collapse: collapse;
+-}
+-
+-.legacy-table td {
+-  padding: 6px 8px;
+-  border-bottom: 1px solid #d8dee6;
+-}

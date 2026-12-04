@@ -1,0 +1,3 @@
+model: Claude Opus 5.5 300K High
+duration_s: 193
+started: 2026-11-30T14:30:47+00:00
